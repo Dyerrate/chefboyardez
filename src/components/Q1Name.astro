@@ -1,0 +1,474 @@
+---
+import Chef from "./Chef.astro";
+---
+
+<section class="scene scene-q1" id="scene-q1" data-scene-id="q1">
+	<div class="scene__inner">
+		<div class="scene__content" data-q1>
+			<p class="eyebrow reveal">Course I · Mise en place</p>
+			<h2 class="display reveal" data-delay="1">
+				First — who, exactly, <em>is dining?</em>
+			</h2>
+			<p class="lede reveal" data-delay="2">
+				I'll need a name for the reservation. Two, if you're not eating alone. The chef writes this
+				on a little card. The chef is, admittedly, sentimental.
+			</p>
+
+			<form class="q1-form reveal" data-delay="3" onsubmit="return false;">
+				<div class="ink-row">
+					<label class="ink-row__label" for="q1-name">Your name</label>
+					<div class="ink-row__field">
+						<input
+							type="text"
+							id="q1-name"
+							name="name"
+							class="ink-input"
+							placeholder="Write it here"
+							autocomplete="off"
+							maxlength="48"
+							data-q1-name
+						/>
+						<svg
+							class="ink-row__quill"
+							viewBox="0 0 40 40"
+							xmlns="http://www.w3.org/2000/svg"
+							aria-hidden="true"
+						>
+							<path
+								d="M4 36 Q10 28 20 22 L32 10 Q36 8 36 12 L24 24 Q16 30 10 36 Z"
+								fill="#B71C1C"
+								stroke="#1b1b1b"
+								stroke-width="1.5"></path>
+							<path d="M22 24 L28 18" stroke="#1b1b1b" stroke-width="1" opacity="0.5"></path>
+						</svg>
+					</div>
+				</div>
+
+				<div class="q1-solo">
+					<p class="q1-solo__prompt">Dining…</p>
+					<div class="q1-toggle" role="radiogroup" aria-label="Dining party">
+						<button
+							type="button"
+							class="q1-toggle__btn is-on"
+							data-mode="solo"
+							role="radio"
+							aria-checked="true"
+						>
+							<span class="q1-toggle__icon">🍽</span>
+							<span class="q1-toggle__text">Flying solo</span>
+							<span class="q1-toggle__sub">one plate, one glass</span>
+						</button>
+						<button
+							type="button"
+							class="q1-toggle__btn"
+							data-mode="duo"
+							role="radio"
+							aria-checked="false"
+						>
+							<span class="q1-toggle__icon">💘</span>
+							<span class="q1-toggle__text">Plus one</span>
+							<span class="q1-toggle__sub">bringing a date</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="q1-plusone" data-plusone hidden>
+					<label class="ink-row__label" for="q1-date">Your guest</label>
+					<div class="ink-row__field">
+						<input
+							type="text"
+							id="q1-date"
+							class="ink-input"
+							placeholder="Their name"
+							autocomplete="off"
+							maxlength="48"
+							data-q1-date
+						/>
+					</div>
+					<p class="hand q1-plusone__note">(I'll set the table for two.)</p>
+				</div>
+
+				<div class="q1-submit">
+					<a
+						class="stamp q1-continue"
+						href="#scene-q2"
+						data-q1-continue
+						aria-disabled="true"
+					>
+						<span>Plate it</span>
+						<span aria-hidden="true">→</span>
+					</a>
+					<span class="hand q1-hint" data-q1-hint>write your name first</span>
+				</div>
+			</form>
+		</div>
+
+		<div class="scene__stage">
+			<div class="q1-table reveal" data-delay="2">
+				<div class="q1-table__surface">
+					<div class="q1-seat q1-seat--a" data-seat="a">
+						<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+							<ellipse cx="40" cy="70" rx="24" ry="4" fill="rgba(0,0,0,0.2)"></ellipse>
+							<rect
+								x="22"
+								y="20"
+								width="36"
+								height="50"
+								rx="4"
+								fill="#7f1212"
+								stroke="#1b1b1b"
+								stroke-width="2"></rect>
+							<rect
+								x="22"
+								y="10"
+								width="36"
+								height="14"
+								rx="2"
+								fill="#B71C1C"
+								stroke="#1b1b1b"
+								stroke-width="2"></rect>
+						</svg>
+						<span class="q1-seat__label" data-q1-label-a>You</span>
+					</div>
+					<div class="q1-seat q1-seat--b" data-seat="b">
+						<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+							<ellipse cx="40" cy="70" rx="24" ry="4" fill="rgba(0,0,0,0.2)"></ellipse>
+							<rect
+								x="22"
+								y="20"
+								width="36"
+								height="50"
+								rx="4"
+								fill="#7f1212"
+								stroke="#1b1b1b"
+								stroke-width="2"></rect>
+							<rect
+								x="22"
+								y="10"
+								width="36"
+								height="14"
+								rx="2"
+								fill="#B71C1C"
+								stroke="#1b1b1b"
+								stroke-width="2"></rect>
+						</svg>
+						<span class="q1-seat__label" data-q1-label-b>Them</span>
+					</div>
+					<span class="q1-table__heart" aria-hidden="true">♥</span>
+				</div>
+				<Chef scene="prep" label="setting the table" sub="course I" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-q1]");
+	if (root) {
+		const nameInput = root.querySelector<HTMLInputElement>("[data-q1-name]");
+		const dateInput = root.querySelector<HTMLInputElement>("[data-q1-date]");
+		const continueBtn = root.querySelector<HTMLAnchorElement>("[data-q1-continue]");
+		const hint = root.querySelector<HTMLElement>("[data-q1-hint]");
+		const plusOnePanel = root.querySelector<HTMLElement>("[data-plusone]");
+		const toggles = root.querySelectorAll<HTMLButtonElement>(".q1-toggle__btn");
+
+		const seatB = document.querySelector<HTMLElement>(".q1-seat--b");
+		const labelA = document.querySelector<HTMLElement>("[data-q1-label-a]");
+		const labelB = document.querySelector<HTMLElement>("[data-q1-label-b]");
+		const heart = document.querySelector<HTMLElement>(".q1-table__heart");
+
+		let mode: "solo" | "duo" = "solo";
+
+		const setMode = (m: "solo" | "duo") => {
+			mode = m;
+			toggles.forEach((btn) => {
+				const on = btn.dataset.mode === m;
+				btn.classList.toggle("is-on", on);
+				btn.setAttribute("aria-checked", String(on));
+			});
+			if (m === "duo") {
+				plusOnePanel?.removeAttribute("hidden");
+				seatB?.classList.add("is-on");
+				heart?.classList.add("is-on");
+			} else {
+				plusOnePanel?.setAttribute("hidden", "");
+				seatB?.classList.remove("is-on");
+				heart?.classList.remove("is-on");
+			}
+			updateValid();
+		};
+
+		const syncLabels = () => {
+			const n = nameInput?.value.trim();
+			const d = dateInput?.value.trim();
+			if (labelA) labelA.textContent = n && n.length > 0 ? n : "You";
+			if (labelB) labelB.textContent = mode === "duo" && d && d.length > 0 ? d : "Them";
+		};
+
+		const updateValid = () => {
+			const nameOk = !!nameInput?.value.trim();
+			const dateOk = mode === "solo" || !!dateInput?.value.trim();
+			const valid = nameOk && dateOk;
+			if (continueBtn) {
+				continueBtn.setAttribute("aria-disabled", String(!valid));
+				continueBtn.classList.toggle("is-ready", valid);
+			}
+			if (hint) {
+				if (!nameOk) hint.textContent = "write your name first";
+				else if (!dateOk) hint.textContent = "and your date's";
+				else hint.textContent = "looking good · ready when you are";
+			}
+		};
+
+		toggles.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode as "solo" | "duo")));
+		nameInput?.addEventListener("input", () => {
+			syncLabels();
+			updateValid();
+			window.dispatchEvent(
+				new CustomEvent("dinner:update", { detail: { name: nameInput.value.trim() } })
+			);
+		});
+		dateInput?.addEventListener("input", () => {
+			syncLabels();
+			updateValid();
+			window.dispatchEvent(
+				new CustomEvent("dinner:update", { detail: { dateName: dateInput.value.trim() } })
+			);
+		});
+
+		continueBtn?.addEventListener("click", (e) => {
+			if (continueBtn.getAttribute("aria-disabled") === "true") {
+				e.preventDefault();
+			} else {
+				window.dispatchEvent(
+					new CustomEvent("dinner:update", {
+						detail: {
+							name: nameInput?.value.trim(),
+							solo: mode === "solo",
+							dateName: mode === "duo" ? dateInput?.value.trim() : null,
+						},
+					})
+				);
+			}
+		});
+
+		setMode("solo");
+		syncLabels();
+	}
+</script>
+
+<style>
+	.scene-q1 {
+		background:
+			linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+	}
+
+	.q1-form {
+		margin-top: 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.ink-row__label {
+		display: block;
+		font-family: var(--font-body);
+		font-size: 0.7rem;
+		letter-spacing: 0.28em;
+		text-transform: uppercase;
+		color: var(--ash);
+		margin-bottom: 0.45rem;
+	}
+	.ink-row__field {
+		position: relative;
+	}
+	.ink-row__quill {
+		position: absolute;
+		right: -6px;
+		bottom: 2px;
+		width: 28px;
+		height: 28px;
+		opacity: 0.6;
+		transform: rotate(20deg);
+		pointer-events: none;
+		transition: transform 0.3s, opacity 0.3s;
+	}
+	.ink-row__field:focus-within .ink-row__quill {
+		opacity: 1;
+		transform: rotate(5deg) translateY(-2px);
+	}
+
+	.q1-solo__prompt {
+		font-family: var(--font-script);
+		font-size: 1.6rem;
+		color: var(--red-deep);
+		margin-bottom: 0.3rem;
+	}
+	.q1-toggle {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+	}
+	.q1-toggle__btn {
+		appearance: none;
+		background: var(--paper);
+		border: 1.8px solid var(--charcoal);
+		padding: 1rem 1.1rem;
+		text-align: left;
+		cursor: pointer;
+		font-family: var(--font-body);
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		color: var(--charcoal);
+		transition:
+			background 0.25s,
+			color 0.25s,
+			transform 0.25s var(--ease-snap),
+			box-shadow 0.25s;
+	}
+	.q1-toggle__btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 4px 4px 0 var(--charcoal);
+	}
+	.q1-toggle__btn.is-on {
+		background: var(--charcoal);
+		color: var(--cream);
+		box-shadow: 4px 4px 0 var(--red-primary);
+	}
+	.q1-toggle__icon {
+		font-size: 1.3rem;
+	}
+	.q1-toggle__text {
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.05rem;
+	}
+	.q1-toggle__sub {
+		font-size: 0.76rem;
+		opacity: 0.7;
+	}
+
+	.q1-plusone {
+		animation: q1SlideIn 0.6s var(--ease-butter);
+	}
+	.q1-plusone[hidden] {
+		display: none;
+	}
+	@keyframes q1SlideIn {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	.q1-plusone__note {
+		margin-top: 0.5rem;
+	}
+
+	.q1-submit {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.q1-continue {
+		text-decoration: none;
+		pointer-events: auto;
+	}
+	.q1-continue[aria-disabled="true"] {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+	.q1-continue.is-ready {
+		animation: readyPulse 2s infinite;
+	}
+	@keyframes readyPulse {
+		0%, 100% { box-shadow: var(--shadow-print); }
+		50% { box-shadow: 4px 4px 0 var(--charcoal), 0 0 0 6px rgba(183, 28, 28, 0.15); }
+	}
+	.q1-hint {
+		font-size: 1rem;
+		color: var(--ash);
+	}
+
+	/* Table stage */
+	.q1-table {
+		position: relative;
+		width: 100%;
+	}
+	.q1-table__surface {
+		position: relative;
+		background: var(--paper-deep);
+		border: 2px solid var(--charcoal);
+		border-radius: 160px / 40px;
+		padding: 3rem 2rem 2.5rem;
+		min-height: 220px;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-around;
+		gap: 1rem;
+		box-shadow: var(--shadow-soft);
+		margin-bottom: 1.5rem;
+	}
+	.q1-table__surface::before {
+		content: "";
+		position: absolute;
+		inset: 10px;
+		border: 1px dashed var(--smoke);
+		border-radius: 150px / 35px;
+		pointer-events: none;
+	}
+	.q1-seat {
+		width: 86px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.4rem;
+		transition: transform 0.4s var(--ease-snap), opacity 0.4s;
+	}
+	.q1-seat svg {
+		width: 70px;
+		height: 70px;
+	}
+	.q1-seat__label {
+		font-family: var(--font-script);
+		color: var(--red-deep);
+		font-size: 1.3rem;
+		white-space: nowrap;
+		max-width: 120px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.q1-seat--b {
+		opacity: 0.25;
+		transform: scale(0.88) translateX(-12px);
+	}
+	.q1-seat--b.is-on {
+		opacity: 1;
+		transform: scale(1) translateX(0);
+	}
+	.q1-table__heart {
+		position: absolute;
+		top: 45%;
+		left: 50%;
+		transform: translate(-50%, -50%) scale(0);
+		font-size: 2rem;
+		color: var(--red-primary);
+		opacity: 0;
+		transition: opacity 0.4s, transform 0.4s var(--ease-snap);
+		pointer-events: none;
+	}
+	.q1-table__heart.is-on {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+		animation: heartBeat 1.4s infinite;
+	}
+	@keyframes heartBeat {
+		0%, 100% { transform: translate(-50%, -50%) scale(1); }
+		50% { transform: translate(-50%, -50%) scale(1.18); }
+	}
+</style>

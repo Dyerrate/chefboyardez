@@ -1,0 +1,458 @@
+---
+import Chef from "./Chef.astro";
+
+const weekdayShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const monthShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const today = new Date();
+const days = Array.from({ length: 14 }, (_, i) => {
+	const d = new Date(today);
+	d.setDate(today.getDate() + i + 2);
+	return {
+		iso: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+		weekday: weekdayShort[d.getDay()],
+		weekdayFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d.getDay()],
+		month: monthShort[d.getMonth()],
+		day: d.getDate(),
+		weekend: d.getDay() === 5 || d.getDay() === 6 || d.getDay() === 0,
+	};
+});
+---
+
+<section class="scene scene-q4" id="scene-q4" data-scene-id="q4">
+	<div class="scene__inner">
+		<div class="scene__content" data-q4>
+			<p class="eyebrow reveal">Course IV · A night</p>
+			<h2 class="display reveal" data-delay="1">
+				When shall we <em>sit down?</em>
+			</h2>
+			<p class="lede reveal" data-delay="2">
+				Tear a page from the calendar. Rip the one that works. The chef has composed himself. He
+				is wiping down the counter. He has forgiven the wine.
+			</p>
+
+			<div class="q4-warning reveal" data-delay="3">
+				<div class="q4-clock" aria-hidden="true">
+					<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+						<circle
+							cx="40"
+							cy="40"
+							r="32"
+							fill="var(--cream)"
+							stroke="var(--charcoal)"
+							stroke-width="3"></circle>
+						<circle cx="40" cy="40" r="2" fill="var(--charcoal)"></circle>
+						<line
+							x1="40"
+							y1="40"
+							x2="40"
+							y2="20"
+							stroke="var(--charcoal)"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							class="q4-clock__min"></line>
+						<line
+							x1="40"
+							y1="40"
+							x2="54"
+							y2="46"
+							stroke="var(--red-primary)"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							class="q4-clock__hour"></line>
+						<line x1="40" y1="10" x2="40" y2="14" stroke="var(--charcoal)" stroke-width="2"></line>
+						<line x1="40" y1="66" x2="40" y2="70" stroke="var(--charcoal)" stroke-width="2"></line>
+						<line x1="10" y1="40" x2="14" y2="40" stroke="var(--charcoal)" stroke-width="2"></line>
+						<line x1="66" y1="40" x2="70" y2="40" stroke="var(--charcoal)" stroke-width="2"></line>
+					</svg>
+				</div>
+				<div class="q4-warning__text">
+					<p class="q4-warning__big">
+						<strong>6:30 PM.</strong> <em>Sharp.</em>
+					</p>
+					<p class="q4-warning__sub">
+						All meals begin precisely at half-six. You'll watch me cook the whole thing —
+						start to finish. A small play, with knives. Be on time or watch from the sidewalk.
+					</p>
+				</div>
+			</div>
+
+			<div class="q4-calendar reveal" data-delay="4" role="radiogroup" aria-label="Choose a date">
+				{days.map((d, i) => (
+					<button
+						type="button"
+						class={`q4-day ${d.weekend ? "is-weekend" : ""}`}
+						data-q4-day={d.iso}
+						data-weekday={d.weekdayFull}
+						data-month={d.month}
+						data-daynum={d.day}
+						role="radio"
+						aria-checked="false"
+						style={`--delay: ${i * 30}ms;`}
+					>
+						<span class="q4-day__weekday">{d.weekday}</span>
+						<span class="q4-day__num">{d.day}</span>
+						<span class="q4-day__month">{d.month}</span>
+						{d.weekend && <span class="q4-day__tag">weekend</span>}
+						<span class="q4-day__tear" aria-hidden="true"></span>
+					</button>
+				))}
+			</div>
+
+			<div class="q4-submit reveal" data-delay="5">
+				<a class="stamp" href="#scene-wine" data-q4-continue aria-disabled="true">
+					<span>About the wine</span>
+					<span aria-hidden="true">→</span>
+				</a>
+				<span class="hand q4-hint" data-q4-hint>tear a page · any page</span>
+			</div>
+		</div>
+
+		<div class="scene__stage">
+			<div class="q4-stage reveal" data-delay="2">
+				<div class="q4-receipt" data-q4-receipt aria-hidden="true">
+					<div class="q4-receipt__head">
+						<span>Chef Boyrdez · Table d'Hôte</span>
+						<span>confirmation</span>
+					</div>
+					<div class="q4-receipt__body">
+						<p class="q4-receipt__line">
+							<span>Date</span><span data-q4-recdate>— to be torn —</span>
+						</p>
+						<p class="q4-receipt__line">
+							<span>Arrival</span><span>18:30 · sharp</span>
+						</p>
+						<p class="q4-receipt__line">
+							<span>Duration</span><span>start → finish</span>
+						</p>
+						<p class="q4-receipt__line">
+							<span>Dress</span><span>hungry</span>
+						</p>
+					</div>
+					<div class="q4-receipt__foot">
+						<span>✦  ✦  ✦</span>
+					</div>
+				</div>
+				<Chef scene="recover" label="composed. ish." sub="course IV" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-q4]");
+	if (root) {
+		const days = root.querySelectorAll<HTMLButtonElement>("[data-q4-day]");
+		const continueBtn = root.querySelector<HTMLAnchorElement>("[data-q4-continue]");
+		const hint = root.querySelector<HTMLElement>("[data-q4-hint]");
+		const recDate = document.querySelector<HTMLElement>("[data-q4-recdate]");
+		let chosen: HTMLButtonElement | null = null;
+
+		days.forEach((d) => {
+			d.addEventListener("click", () => {
+				if (chosen) {
+					chosen.classList.remove("is-chosen", "is-torn");
+					chosen.setAttribute("aria-checked", "false");
+				}
+				chosen = d;
+				d.classList.add("is-chosen");
+				setTimeout(() => d.classList.add("is-torn"), 50);
+				d.setAttribute("aria-checked", "true");
+
+				if (recDate) {
+					recDate.textContent = `${d.dataset.weekday}, ${d.dataset.month} ${d.dataset.daynum}`;
+				}
+				if (continueBtn) {
+					continueBtn.setAttribute("aria-disabled", "false");
+					continueBtn.classList.add("is-ready");
+				}
+				if (hint) hint.textContent = `locked in · ${d.dataset.weekday}, ${d.dataset.month} ${d.dataset.daynum}`;
+
+				window.dispatchEvent(
+					new CustomEvent("dinner:update", {
+						detail: {
+							day: {
+								iso: d.dataset.q4Day,
+								pretty: `${d.dataset.weekday}, ${d.dataset.month} ${d.dataset.daynum}`,
+							},
+						},
+					})
+				);
+			});
+		});
+
+		continueBtn?.addEventListener("click", (e) => {
+			if (continueBtn.getAttribute("aria-disabled") === "true") e.preventDefault();
+		});
+	}
+</script>
+
+<style>
+	.scene-q4 {
+		background:
+			radial-gradient(circle at 80% 15%, rgba(183, 28, 28, 0.08), transparent 50%),
+			linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+	}
+
+	.q4-warning {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		margin: 1.5rem 0 2rem;
+		padding: 1.2rem 1.4rem;
+		background: var(--charcoal);
+		color: var(--cream);
+		border-radius: 4px;
+		position: relative;
+	}
+	.q4-warning::before {
+		content: "";
+		position: absolute;
+		inset: 6px;
+		border: 1px dashed rgba(250, 244, 234, 0.3);
+		pointer-events: none;
+	}
+	.q4-clock {
+		flex-shrink: 0;
+		width: 80px;
+		height: 80px;
+	}
+	.q4-clock svg {
+		width: 100%;
+		height: 100%;
+	}
+	.q4-clock__min,
+	.q4-clock__hour {
+		transform-box: view-box;
+		transform-origin: 40px 40px;
+	}
+	.q4-clock__min {
+		animation: q4Tick 6s steps(60, end) infinite;
+	}
+	@keyframes q4Tick {
+		to { transform: rotate(360deg); }
+	}
+
+	.q4-warning__big {
+		font-family: var(--font-serif);
+		font-size: 1.6rem;
+		line-height: 1;
+		margin-bottom: 0.35rem;
+	}
+	.q4-warning__big strong {
+		font-weight: 900;
+	}
+	.q4-warning__big em {
+		font-style: italic;
+		color: var(--red-bright);
+		font-weight: 900;
+	}
+	.q4-warning__sub {
+		font-size: 0.92rem;
+		line-height: 1.5;
+		opacity: 0.85;
+	}
+
+	.q4-calendar {
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 0.55rem;
+	}
+	.q4-day {
+		position: relative;
+		appearance: none;
+		background: var(--paper);
+		border: 1.5px solid var(--charcoal);
+		padding: 0.6rem 0.2rem 0.7rem;
+		cursor: pointer;
+		font-family: var(--font-body);
+		color: var(--charcoal);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15rem;
+		transition:
+			background 0.25s,
+			color 0.25s,
+			transform 0.3s var(--ease-snap),
+			box-shadow 0.3s;
+		aspect-ratio: 1 / 1;
+	}
+	.q4-day:hover {
+		transform: translate(-2px, -3px) rotate(-1deg);
+		box-shadow: 3px 4px 0 var(--charcoal);
+		z-index: 2;
+	}
+	.q4-day__weekday {
+		font-size: 0.64rem;
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		color: var(--ash);
+	}
+	.q4-day__num {
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.55rem;
+		line-height: 1;
+		color: var(--charcoal);
+	}
+	.q4-day__month {
+		font-size: 0.58rem;
+		text-transform: uppercase;
+		letter-spacing: 0.2em;
+		color: var(--smoke);
+	}
+	.q4-day__tag {
+		position: absolute;
+		top: 4px;
+		right: 4px;
+		font-family: var(--font-script);
+		font-size: 0.75rem;
+		color: var(--red-primary);
+		line-height: 1;
+	}
+	.q4-day__tear {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: repeating-linear-gradient(
+			90deg,
+			var(--paper) 0 3px,
+			transparent 3px 6px
+		);
+		pointer-events: none;
+	}
+	.q4-day.is-chosen {
+		background: var(--red-primary);
+		color: var(--cream);
+		border-color: var(--charcoal);
+		transform: translate(-1px, -4px) rotate(-2deg);
+		box-shadow: 3px 6px 0 var(--charcoal);
+		z-index: 3;
+	}
+	.q4-day.is-chosen .q4-day__weekday,
+	.q4-day.is-chosen .q4-day__num,
+	.q4-day.is-chosen .q4-day__month,
+	.q4-day.is-chosen .q4-day__tag {
+		color: var(--cream);
+	}
+	.q4-day.is-torn {
+		animation: q4Tear 0.8s var(--ease-snap);
+	}
+	@keyframes q4Tear {
+		0% { transform: translate(0, 0) rotate(0); }
+		30% { transform: translate(-3px, -10px) rotate(-5deg); }
+		60% { transform: translate(1px, 4px) rotate(3deg); }
+		100% { transform: translate(-1px, -4px) rotate(-2deg); }
+	}
+
+	.q4-submit {
+		margin-top: 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	[data-q4-continue] {
+		text-decoration: none;
+	}
+	[data-q4-continue][aria-disabled="true"] {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+	[data-q4-continue].is-ready {
+		animation: readyPulse 2s infinite;
+	}
+
+	/* Receipt */
+	.q4-stage {
+		position: relative;
+	}
+	.q4-receipt {
+		position: absolute;
+		top: 1rem;
+		right: 0;
+		width: 210px;
+		background: var(--cream);
+		border: 1.5px solid var(--charcoal);
+		padding: 0;
+		transform: rotate(6deg);
+		box-shadow: var(--shadow-soft);
+		font-family: "Courier New", monospace;
+		z-index: 3;
+		animation: q4ReceiptSway 7s infinite ease-in-out;
+	}
+	.q4-receipt::before,
+	.q4-receipt::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 10px;
+		background:
+			linear-gradient(135deg, transparent 50%, var(--cream) 50%),
+			linear-gradient(45deg, transparent 50%, var(--cream) 50%);
+		background-size: 10px 10px;
+		background-repeat: repeat-x;
+	}
+	.q4-receipt::before { top: -8px; }
+	.q4-receipt::after {
+		bottom: -8px;
+		transform: rotate(180deg);
+	}
+	@keyframes q4ReceiptSway {
+		0%, 100% { transform: rotate(6deg) translateY(0); }
+		50% { transform: rotate(4deg) translateY(-3px); }
+	}
+
+	.q4-receipt__head {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.75rem 0.9rem;
+		border-bottom: 1px dashed var(--smoke);
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+	.q4-receipt__head span:first-child {
+		font-weight: 700;
+	}
+	.q4-receipt__body {
+		padding: 0.7rem 0.9rem;
+	}
+	.q4-receipt__line {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.5rem;
+		font-size: 0.75rem;
+		padding: 0.2rem 0;
+		line-height: 1.3;
+	}
+	.q4-receipt__line span:first-child {
+		color: var(--ash);
+	}
+	.q4-receipt__line span:last-child {
+		color: var(--red-deep);
+		font-weight: 700;
+		text-align: right;
+	}
+	.q4-receipt__foot {
+		text-align: center;
+		padding: 0.5rem 0 0.7rem;
+		color: var(--red-primary);
+		letter-spacing: 0.3em;
+		font-size: 0.7rem;
+	}
+
+	@media (max-width: 960px) {
+		.q4-receipt {
+			position: relative;
+			top: 0;
+			right: 0;
+			margin: 0 auto 1.5rem;
+			transform: rotate(3deg);
+		}
+	}
+</style>

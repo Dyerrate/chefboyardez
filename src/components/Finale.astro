@@ -1,0 +1,477 @@
+---
+import Chef from "./Chef.astro";
+---
+
+<section class="scene scene-finale" id="scene-finale" data-scene-id="finale">
+	<div class="scene__inner">
+		<div class="scene__content" data-finale>
+			<p class="eyebrow reveal">Digestif · Your RSVP</p>
+			<h2 class="display reveal" data-delay="1">
+				<em>Voilà</em> — plated.
+			</h2>
+			<p class="lede reveal" data-delay="2">
+				Here's everything you've told me, written on a single card. Give it a look. If it tastes
+				right, press the button and your mail app will open a pre-filled note to the chef.
+			</p>
+
+			<div class="finale-card reveal" data-delay="3" data-finale-card>
+				<div class="finale-card__tape finale-card__tape--l" aria-hidden="true"></div>
+				<div class="finale-card__tape finale-card__tape--r" aria-hidden="true"></div>
+
+				<header class="finale-card__head">
+					<span class="finale-card__flourish">✦</span>
+					<span class="finale-card__title">Reservation — Chef Boyrdez</span>
+					<span class="finale-card__flourish">✦</span>
+				</header>
+
+				<dl class="finale-card__body">
+					<div class="finale-row">
+						<dt>Guest</dt>
+						<dd data-sum="guest">—</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Party of</dt>
+						<dd data-sum="party">1</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Cuisine pedigree</dt>
+						<dd data-sum="cuisines">—</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Palate</dt>
+						<dd data-sum="palette">—</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Spice tolerance</dt>
+						<dd data-sum="spice">—</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Savory desserts</dt>
+						<dd data-sum="dessert">—</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Date</dt>
+						<dd data-sum="day">—</dd>
+					</div>
+					<div class="finale-row">
+						<dt>Arrival</dt>
+						<dd><strong>18:30 · sharp</strong></dd>
+					</div>
+					<div class="finale-row">
+						<dt>Bringing</dt>
+						<dd data-sum="bringing">wine / drink of choice</dd>
+					</div>
+				</dl>
+
+				<footer class="finale-card__foot">
+					<span class="hand">cordially,</span>
+					<span class="finale-card__sig">Chef Boyrdez</span>
+					<span class="finale-card__stamp" data-finale-stamp>RSVP</span>
+				</footer>
+			</div>
+
+			<div class="finale-submit reveal" data-delay="4">
+				<a
+					class="stamp stamp--send is-ready"
+					href="mailto:dyerrate@gmail.com?subject=Dinner%20reservation&body=Chef%2C%20I%20would%20like%20to%20reserve%20a%20seat.%0A"
+					data-finale-send
+				>
+					<span aria-hidden="true">✉</span>
+					<span>Open my mail, send it</span>
+				</a>
+				<p class="hand finale-note">
+					A draft will open on your device. Check it, tap send, and I'll write back.
+				</p>
+			</div>
+
+			<div class="finale-confirm" data-finale-confirm hidden>
+				<div class="finale-confirm__seal">
+					<span>✦</span>
+					<span>SENT</span>
+				</div>
+				<p class="finale-confirm__text">
+					Reservation drafted. If your mail app opened — send it. If it didn't,
+					<a href="mailto:dyerrate@gmail.com" data-finale-fallback>email dyerrate@gmail.com directly</a>.
+				</p>
+				<p class="hand">à bientôt.</p>
+			</div>
+		</div>
+
+		<div class="scene__stage">
+			<div class="finale-stage reveal" data-delay="2">
+				<div class="finale-confetti" aria-hidden="true">
+					<span class="finale-confetti__p p1">✦</span>
+					<span class="finale-confetti__p p2">✦</span>
+					<span class="finale-confetti__p p3">♥</span>
+					<span class="finale-confetti__p p4">✦</span>
+					<span class="finale-confetti__p p5">♥</span>
+					<span class="finale-confetti__p p6">✦</span>
+					<span class="finale-confetti__p p7">✦</span>
+				</div>
+				<Chef scene="triumph" label="mangia, mangia" sub="the digestif" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	type DinnerState = {
+		name?: string;
+		solo?: boolean;
+		dateName?: string | null;
+		cuisines?: (string | null)[];
+		palette?: {
+			sweet?: number;
+			light?: number;
+			spice?: number;
+			sweetLabel?: string;
+			lightLabel?: string;
+			spiceLabel?: string;
+			dessert?: string;
+		};
+		day?: { iso?: string; pretty?: string };
+		bringing?: string;
+	};
+
+	const dinner: DinnerState = (window as any).__dinner ?? {};
+	(window as any).__dinner = dinner;
+
+	const sumGuest = document.querySelector<HTMLElement>("[data-sum='guest']");
+	const sumParty = document.querySelector<HTMLElement>("[data-sum='party']");
+	const sumCuisines = document.querySelector<HTMLElement>("[data-sum='cuisines']");
+	const sumPalette = document.querySelector<HTMLElement>("[data-sum='palette']");
+	const sumSpice = document.querySelector<HTMLElement>("[data-sum='spice']");
+	const sumDessert = document.querySelector<HTMLElement>("[data-sum='dessert']");
+	const sumDay = document.querySelector<HTMLElement>("[data-sum='day']");
+	const sumBringing = document.querySelector<HTMLElement>("[data-sum='bringing']");
+	const sendBtn = document.querySelector<HTMLAnchorElement>("[data-finale-send]");
+	const stamp = document.querySelector<HTMLElement>("[data-finale-stamp]");
+	const confirmEl = document.querySelector<HTMLElement>("[data-finale-confirm]");
+
+	const desserts: Record<string, string> = {
+		delight: "yes, delight me",
+		"please-no": "please, no",
+		brave: "I'll be brave",
+	};
+
+	const renderSummary = () => {
+		const name = dinner.name || "—";
+		const dateName = dinner.dateName;
+		const solo = dinner.solo !== false;
+
+		if (sumGuest) sumGuest.textContent = solo || !dateName ? name : `${name} & ${dateName}`;
+		if (sumParty) sumParty.textContent = solo ? "1 (flying solo)" : `2 (you + ${dateName || "guest"})`;
+
+		if (sumCuisines) {
+			const c = dinner.cuisines ?? [];
+			const filled = c.filter(Boolean);
+			if (filled.length === 0) sumCuisines.textContent = "—";
+			else sumCuisines.innerHTML = filled.map((v, i) => `<span class="ord">${["1st", "2nd", "3rd"][i]}</span> ${v}`).join(" · ");
+		}
+
+		if (sumPalette) {
+			const p = dinner.palette;
+			if (p?.sweetLabel) {
+				sumPalette.innerHTML = `${p.sweetLabel} &middot; ${p.lightLabel}`;
+			} else {
+				sumPalette.textContent = "—";
+			}
+		}
+		if (sumSpice) sumSpice.textContent = dinner.palette?.spiceLabel ?? "—";
+		if (sumDessert) sumDessert.textContent = desserts[dinner.palette?.dessert ?? "delight"] ?? "—";
+		if (sumDay) sumDay.textContent = dinner.day?.pretty ?? "— pick a night —";
+		if (sumBringing) sumBringing.textContent = dinner.bringing || "wine / drink of choice";
+
+		updateMailto();
+	};
+
+	const updateMailto = () => {
+		const name = dinner.name || "(no name yet)";
+		const solo = dinner.solo !== false;
+		const dateName = dinner.dateName;
+		const cuisines = (dinner.cuisines ?? []).filter(Boolean);
+		const p = dinner.palette ?? {};
+		const day = dinner.day?.pretty || "(no date chosen yet)";
+		const bringing = dinner.bringing || "wine / drink of choice";
+
+		const subject = `Dinner reservation — ${name}${!solo && dateName ? ` & ${dateName}` : ""}`;
+
+		const body = [
+			`Chef Boyrdez,`,
+			``,
+			`I, ${name}, would like to reserve a seat for dinner.`,
+			solo ? `I'm flying solo.` : `I'm bringing a plus-one: ${dateName || "(to be named)"}.`,
+			``,
+			`My cuisine ranking:`,
+			cuisines.length
+				? cuisines.map((c, i) => `  ${i + 1}. ${c}`).join("\n")
+				: `  — (not chosen)`,
+			``,
+			`My palate:`,
+			`  ${p.sweetLabel ?? "—"}`,
+			`  ${p.lightLabel ?? "—"}`,
+			`  Spice: ${p.spiceLabel ?? "—"}`,
+			`  Savory desserts: ${desserts[p.dessert ?? "delight"] ?? "—"}`,
+			``,
+			`Preferred night: ${day}`,
+			`Arrival: 18:30 sharp — I understand I'll be watching you cook the whole thing.`,
+			``,
+			`Bringing: ${bringing}`,
+			`(No canned drinks. No bagged wine. Scout's honor.)`,
+			``,
+			`Yours,`,
+			name,
+		].join("\n");
+
+		if (sendBtn) {
+			sendBtn.href = `mailto:dyerrate@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		}
+	};
+
+	window.addEventListener("dinner:update", (e: Event) => {
+		const detail = (e as CustomEvent).detail ?? {};
+		Object.assign(dinner, detail);
+		renderSummary();
+	});
+
+	sendBtn?.addEventListener("click", () => {
+		stamp?.classList.add("is-stamped");
+		setTimeout(() => {
+			confirmEl?.removeAttribute("hidden");
+			confirmEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+		}, 400);
+	});
+
+	renderSummary();
+</script>
+
+<style>
+	.scene-finale {
+		background:
+			radial-gradient(circle at 50% 40%, rgba(212, 167, 58, 0.12), transparent 55%),
+			linear-gradient(180deg, var(--red-wine) 0%, var(--paper) 40%, var(--cream) 100%);
+		overflow: hidden;
+	}
+
+	.finale-card {
+		position: relative;
+		background: var(--cream);
+		border: 2px solid var(--charcoal);
+		padding: 1.8rem 1.8rem 1.2rem;
+		box-shadow: var(--shadow-soft);
+		margin: 1.5rem 0 1.5rem;
+		transform: rotate(-0.6deg);
+	}
+	.finale-card::before {
+		content: "";
+		position: absolute;
+		inset: 8px;
+		border: 1.5px dashed var(--smoke);
+		pointer-events: none;
+	}
+	.finale-card__tape {
+		position: absolute;
+		width: 100px;
+		height: 22px;
+		background: rgba(183, 28, 28, 0.2);
+		border: 1px dashed rgba(183, 28, 28, 0.4);
+		top: -12px;
+	}
+	.finale-card__tape--l { left: 10%; transform: rotate(-4deg); }
+	.finale-card__tape--r { right: 10%; transform: rotate(5deg); }
+
+	.finale-card__head {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.8rem;
+		font-family: var(--font-serif);
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		font-weight: 700;
+		font-size: 0.8rem;
+		color: var(--red-primary);
+		border-bottom: 1px solid var(--charcoal);
+		padding-bottom: 0.7rem;
+		margin-bottom: 0.7rem;
+	}
+
+	.finale-card__body {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.finale-row {
+		display: grid;
+		grid-template-columns: 150px 1fr;
+		gap: 1rem;
+		align-items: baseline;
+		padding: 0.25rem 0;
+		border-bottom: 1px dotted rgba(22, 20, 20, 0.12);
+	}
+	.finale-row dt {
+		font-family: var(--font-body);
+		font-size: 0.68rem;
+		text-transform: uppercase;
+		letter-spacing: 0.22em;
+		color: var(--ash);
+	}
+	.finale-row dd {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: 1rem;
+		color: var(--charcoal);
+	}
+	.finale-row dd :global(.ord) {
+		font-family: var(--font-script);
+		color: var(--red-primary);
+		font-size: 0.88rem;
+		margin-right: 0.1rem;
+	}
+
+	.finale-card__foot {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 1rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--charcoal);
+		position: relative;
+	}
+	.finale-card__sig {
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-weight: 900;
+		font-size: 1.1rem;
+	}
+	.finale-card__stamp {
+		position: absolute;
+		right: 0.25rem;
+		top: -3rem;
+		width: 80px;
+		height: 80px;
+		border: 3px solid var(--red-primary);
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		color: var(--red-primary);
+		font-family: var(--font-serif);
+		font-weight: 900;
+		letter-spacing: 0.2em;
+		transform: rotate(-12deg);
+		opacity: 0;
+		transition: opacity 0.5s, transform 0.5s var(--ease-snap);
+	}
+	.finale-card__stamp::before {
+		content: "";
+		position: absolute;
+		inset: 5px;
+		border: 1.5px dashed var(--red-primary);
+		border-radius: 50%;
+		opacity: 0.6;
+	}
+	.finale-card__stamp.is-stamped {
+		opacity: 0.9;
+		transform: rotate(-8deg) scale(1);
+		animation: stampDown 0.4s var(--ease-snap);
+	}
+	@keyframes stampDown {
+		0% { opacity: 0; transform: rotate(-20deg) scale(2); }
+		70% { opacity: 1; transform: rotate(-10deg) scale(0.92); }
+		100% { opacity: 0.9; transform: rotate(-8deg) scale(1); }
+	}
+
+	.finale-submit {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+	}
+	.stamp--send {
+		text-decoration: none;
+		font-size: 1rem;
+		padding: 1.1rem 2rem;
+		background: var(--red-primary);
+		position: relative;
+	}
+	.stamp--send span:first-child {
+		font-size: 1.2rem;
+	}
+
+	.finale-note {
+		max-width: 26ch;
+		font-size: 1rem;
+	}
+
+	.finale-confirm {
+		margin-top: 1.5rem;
+		padding: 1.5rem;
+		background: var(--charcoal);
+		color: var(--cream);
+		border: 2px solid var(--red-primary);
+		position: relative;
+		animation: confirmIn 0.6s var(--ease-butter);
+	}
+	@keyframes confirmIn {
+		from { opacity: 0; transform: translateY(10px); }
+		to { opacity: 1; transform: none; }
+	}
+	.finale-confirm[hidden] {
+		display: none;
+	}
+	.finale-confirm__seal {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: var(--red-primary);
+		color: var(--cream);
+		padding: 0.4rem 0.9rem;
+		font-family: var(--font-serif);
+		font-weight: 900;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		margin-bottom: 0.6rem;
+		border: 1.5px solid var(--cream);
+	}
+	.finale-confirm__text {
+		font-family: var(--font-body);
+		font-size: 0.95rem;
+		line-height: 1.5;
+		margin-bottom: 0.3rem;
+	}
+	.finale-confirm__text a {
+		color: var(--red-bright);
+		text-decoration: underline;
+	}
+
+	/* Stage */
+	.finale-stage {
+		position: relative;
+	}
+	.finale-confetti {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 2;
+	}
+	.finale-confetti__p {
+		position: absolute;
+		font-size: 1.3rem;
+		color: var(--red-primary);
+		animation: finaleDrop 6s infinite ease-in;
+		opacity: 0;
+	}
+	.finale-confetti__p.p1 { left: 12%; top: 0; animation-delay: -0.2s; color: var(--red-primary); }
+	.finale-confetti__p.p2 { left: 28%; top: 0; animation-delay: -1.1s; color: var(--gold); }
+	.finale-confetti__p.p3 { left: 45%; top: 0; animation-delay: -2s; color: var(--red-bright); }
+	.finale-confetti__p.p4 { left: 62%; top: 0; animation-delay: -2.8s; color: var(--gold); }
+	.finale-confetti__p.p5 { left: 78%; top: 0; animation-delay: -3.5s; color: var(--red-primary); font-size: 1rem; }
+	.finale-confetti__p.p6 { left: 88%; top: 0; animation-delay: -4.2s; color: var(--basil); }
+	.finale-confetti__p.p7 { left: 6%; top: 0; animation-delay: -5s; color: var(--red-bright); font-size: 1.5rem; }
+	@keyframes finaleDrop {
+		0% { transform: translateY(-20px) rotate(0); opacity: 0; }
+		15% { opacity: 1; }
+		100% { transform: translateY(400px) rotate(360deg); opacity: 0; }
+	}
+</style>

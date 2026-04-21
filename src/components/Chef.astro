@@ -1,0 +1,642 @@
+---
+interface Props {
+	scene?: "calm" | "prep" | "panic" | "spill" | "recover" | "triumph";
+	label?: string;
+	sub?: string;
+}
+const { scene = "calm", label, sub } = Astro.props;
+---
+
+<figure class={`chef-stage chef-scene-${scene}`} data-chef-scene={scene}>
+	<div class="chef-stage__plate">
+		<svg
+			class="chef-svg"
+			viewBox="0 0 400 560"
+			xmlns="http://www.w3.org/2000/svg"
+			role="img"
+			aria-label={`Chef Boyrdez — ${scene}`}
+		>
+			<!-- Floor/counter -->
+			<g class="ck-counter">
+				<rect x="0" y="498" width="400" height="62" fill="#2a211b"></rect>
+				<rect x="0" y="498" width="400" height="6" fill="#d3b884"></rect>
+				<rect x="35" y="498" width="2" height="62" fill="rgba(255,255,255,0.04)"></rect>
+				<rect x="120" y="498" width="2" height="62" fill="rgba(255,255,255,0.04)"></rect>
+				<rect x="260" y="498" width="2" height="62" fill="rgba(255,255,255,0.04)"></rect>
+				<rect x="355" y="498" width="2" height="62" fill="rgba(255,255,255,0.04)"></rect>
+			</g>
+
+			<!-- Shadow under chef -->
+			<ellipse cx="200" cy="500" rx="120" ry="8" fill="rgba(0,0,0,0.22)"></ellipse>
+
+			<!-- Smoke (panic) -->
+			<g class="ck-smoke">
+				<circle cx="112" cy="390" r="22" fill="#3f3b39" opacity="0.35"></circle>
+				<circle cx="138" cy="355" r="28" fill="#3f3b39" opacity="0.3"></circle>
+				<circle cx="98" cy="335" r="18" fill="#3f3b39" opacity="0.35"></circle>
+				<circle cx="130" cy="315" r="22" fill="#3f3b39" opacity="0.25"></circle>
+			</g>
+
+			<!-- Steam bubbles -->
+			<g class="ck-steam">
+				<circle class="steam-bubble" cx="195" cy="445" r="6" fill="#ffffff" opacity="0.85"></circle>
+				<circle
+					class="steam-bubble"
+					cx="210"
+					cy="425"
+					r="5"
+					fill="#ffffff"
+					opacity="0.75"
+					style="animation-delay: -0.8s"></circle>
+				<circle
+					class="steam-bubble"
+					cx="182"
+					cy="405"
+					r="4"
+					fill="#ffffff"
+					opacity="0.65"
+					style="animation-delay: -1.6s"></circle>
+				<circle
+					class="steam-bubble"
+					cx="205"
+					cy="390"
+					r="3"
+					fill="#ffffff"
+					opacity="0.6"
+					style="animation-delay: -2.2s"></circle>
+			</g>
+
+			<!-- Sparkles (triumph) -->
+			<g class="ck-sparkles">
+				<text x="110" y="420" font-size="20" fill="#D4A73A" class="spark s1">✦</text>
+				<text x="300" y="405" font-size="16" fill="#D4A73A" class="spark s2">✦</text>
+				<text x="320" y="455" font-size="12" fill="#D4A73A" class="spark s3">✦</text>
+				<text x="80" y="460" font-size="13" fill="#D4A73A" class="spark s4">✦</text>
+				<text x="195" y="370" font-size="14" fill="#D4A73A" class="spark s5">✦</text>
+			</g>
+
+			<!-- Chef body -->
+			<g class="ck-body">
+				<!-- Coat -->
+				<path
+					d="M122 460 Q122 340 200 335 Q278 340 278 460 L278 498 L122 498 Z"
+					fill="#ffffff"
+					stroke="#1b1b1b"
+					stroke-width="2.5"
+					stroke-linejoin="round"></path>
+				<!-- Collar shadow -->
+				<path d="M160 345 Q200 355 240 345 L240 365 L160 365 Z" fill="rgba(0,0,0,0.04)"></path>
+				<!-- Red neckerchief -->
+				<path
+					d="M168 332 Q200 348 232 332 L226 356 Q200 364 174 356 Z"
+					fill="#B71C1C"
+					stroke="#1b1b1b"
+					stroke-width="2"
+					stroke-linejoin="round"></path>
+				<path d="M200 354 L200 364 L196 358 Z" fill="#7f1212"></path>
+				<!-- Buttons -->
+				<circle cx="182" cy="385" r="3.5" fill="#1b1b1b"></circle>
+				<circle cx="182" cy="410" r="3.5" fill="#1b1b1b"></circle>
+				<circle cx="182" cy="435" r="3.5" fill="#1b1b1b"></circle>
+				<circle cx="182" cy="460" r="3.5" fill="#1b1b1b"></circle>
+				<!-- Coat seam -->
+				<path d="M200 360 L200 498" stroke="#1b1b1b" stroke-width="0.8" opacity="0.15"></path>
+			</g>
+
+			<!-- Arms -->
+			<g class="ck-arm-left">
+				<path
+					d="M140 360 Q102 410 122 460"
+					stroke="#1b1b1b"
+					stroke-width="34"
+					stroke-linecap="round"
+					fill="none"></path>
+				<path
+					d="M140 360 Q102 410 122 460"
+					stroke="#ffffff"
+					stroke-width="28"
+					stroke-linecap="round"
+					fill="none"></path>
+				<!-- hand -->
+				<circle cx="124" cy="462" r="14" fill="#EEC99A" stroke="#1b1b1b" stroke-width="2.5"></circle>
+			</g>
+			<g class="ck-arm-right">
+				<path
+					d="M260 360 Q298 410 278 460"
+					stroke="#1b1b1b"
+					stroke-width="34"
+					stroke-linecap="round"
+					fill="none"></path>
+				<path
+					d="M260 360 Q298 410 278 460"
+					stroke="#ffffff"
+					stroke-width="28"
+					stroke-linecap="round"
+					fill="none"></path>
+				<circle cx="276" cy="462" r="14" fill="#EEC99A" stroke="#1b1b1b" stroke-width="2.5"></circle>
+			</g>
+
+			<!-- Pan (left hand) -->
+			<g class="ck-pan">
+				<rect x="145" y="455" width="36" height="5" rx="2" fill="#5c3a1e"></rect>
+				<ellipse cx="110" cy="457" rx="40" ry="8" fill="#1b1b1b"></ellipse>
+				<ellipse cx="110" cy="455" rx="36" ry="6" fill="#2e2622"></ellipse>
+				<ellipse class="ck-pan-food" cx="110" cy="453" rx="28" ry="4" fill="#E63946"></ellipse>
+				<circle cx="96" cy="452" r="2" fill="#ffd166"></circle>
+				<circle cx="120" cy="452" r="2" fill="#4A7C3D"></circle>
+			</g>
+
+			<!-- Flame over pan -->
+			<g class="ck-flame">
+				<path
+					d="M110 440 Q92 418 106 394 Q110 412 116 404 Q122 416 128 396 Q134 416 124 445 Z"
+					fill="#E63946"></path>
+				<path
+					d="M111 442 Q103 426 112 408 Q116 420 122 416 Q124 428 119 442 Z"
+					fill="#FFD166"></path>
+				<path d="M113 442 Q109 430 115 418 Q119 430 115 442 Z" fill="#FFF5D1"></path>
+			</g>
+
+			<!-- Wine bottle (right hand) -->
+			<g class="ck-wine-bottle">
+				<!-- cork/foil -->
+				<rect x="268" y="402" width="14" height="8" fill="#8B1919"></rect>
+				<rect x="266" y="410" width="18" height="14" fill="#1b1b1b"></rect>
+				<!-- body -->
+				<path
+					d="M264 424 L286 424 L286 470 Q286 478 278 478 L272 478 Q264 478 264 470 Z"
+					fill="#1a0e0e"
+					stroke="#000"
+					stroke-width="1.5"></path>
+				<!-- label -->
+				<rect x="266" y="440" width="18" height="22" fill="#faf4ea"></rect>
+				<line x1="268" y1="446" x2="282" y2="446" stroke="#7f1212" stroke-width="0.8"></line>
+				<line x1="268" y1="451" x2="278" y2="451" stroke="#3f3b39" stroke-width="0.6"></line>
+				<line x1="268" y1="455" x2="282" y2="455" stroke="#3f3b39" stroke-width="0.6"></line>
+				<text x="275" y="460" font-size="2.5" text-anchor="middle" fill="#7f1212" font-family="serif"
+					>BOYRDEZ</text
+				>
+			</g>
+
+			<!-- Wine spill (dramatic) -->
+			<g class="ck-wine-spill">
+				<path
+					class="wine-stream"
+					d="M282 442 Q308 478 292 522"
+					stroke="#5c0a0a"
+					stroke-width="7"
+					fill="none"
+					stroke-linecap="round"></path>
+				<ellipse cx="244" cy="520" rx="110" ry="10" fill="#5c0a0a"></ellipse>
+				<ellipse cx="244" cy="516" rx="96" ry="5" fill="#7f1212" opacity="0.7"></ellipse>
+				<circle cx="140" cy="510" r="4" fill="#5c0a0a"></circle>
+				<circle cx="350" cy="515" r="3" fill="#5c0a0a"></circle>
+				<circle cx="80" cy="522" r="3" fill="#5c0a0a"></circle>
+			</g>
+
+			<!-- Dish (triumph) -->
+			<g class="ck-dish">
+				<ellipse cx="200" cy="485" rx="115" ry="14" fill="rgba(0,0,0,0.2)"></ellipse>
+				<ellipse
+					cx="200"
+					cy="478"
+					rx="115"
+					ry="16"
+					fill="#ffffff"
+					stroke="#1b1b1b"
+					stroke-width="2.5"></ellipse>
+				<ellipse cx="200" cy="472" rx="88" ry="12" fill="#f5eee0"></ellipse>
+				<!-- Sauce base -->
+				<ellipse cx="200" cy="467" rx="64" ry="9" fill="#B71C1C"></ellipse>
+				<ellipse cx="200" cy="466" rx="58" ry="7" fill="#E63946"></ellipse>
+				<!-- Pasta strands -->
+				<path
+					d="M165 465 Q180 460 195 465 Q210 470 225 463"
+					stroke="#FFD166"
+					stroke-width="2"
+					fill="none"
+					stroke-linecap="round"></path>
+				<path
+					d="M170 468 Q185 463 200 469 Q215 472 230 467"
+					stroke="#FFD166"
+					stroke-width="2"
+					fill="none"
+					stroke-linecap="round"></path>
+				<!-- Herbs -->
+				<circle cx="178" cy="463" r="3.5" fill="#4A7C3D"></circle>
+				<circle cx="218" cy="465" r="3" fill="#4A7C3D"></circle>
+				<circle cx="200" cy="460" r="2.5" fill="#4A7C3D"></circle>
+				<!-- Lemon -->
+				<circle cx="232" cy="464" r="5" fill="#FFD166" stroke="#c99a2a" stroke-width="0.8"></circle>
+				<path d="M232 464 L230 466 M232 464 L234 466 M232 464 L232 467 M232 464 L232 461" stroke="#c99a2a" stroke-width="0.6"></path>
+			</g>
+
+			<!-- Head (animated group) -->
+			<g class="ck-head">
+				<!-- Neck -->
+				<path
+					d="M186 322 L192 345 L208 345 L214 322 Z"
+					fill="#EEC99A"
+					stroke="#1b1b1b"
+					stroke-width="2"></path>
+				<!-- Face oval -->
+				<ellipse
+					cx="200"
+					cy="260"
+					rx="55"
+					ry="62"
+					fill="#EEC99A"
+					stroke="#1b1b1b"
+					stroke-width="2.5"></ellipse>
+				<!-- Ears -->
+				<ellipse cx="146" cy="266" rx="9" ry="14" fill="#EEC99A" stroke="#1b1b1b" stroke-width="2.5"
+				></ellipse>
+				<ellipse cx="254" cy="266" rx="9" ry="14" fill="#EEC99A" stroke="#1b1b1b" stroke-width="2.5"
+				></ellipse>
+				<!-- Cheeks -->
+				<circle cx="158" cy="288" r="9" fill="#E63946" opacity="0.32"></circle>
+				<circle cx="242" cy="288" r="9" fill="#E63946" opacity="0.32"></circle>
+				<!-- Brows -->
+				<path
+					class="ck-brows"
+					d="M170 234 Q180 226 192 234 M208 234 Q220 226 230 234"
+					stroke="#2a1a12"
+					stroke-width="4"
+					fill="none"
+					stroke-linecap="round"></path>
+				<!-- Eyes: happy (default) -->
+				<g class="ck-eyes-happy">
+					<path
+						d="M170 254 Q180 246 190 254"
+						stroke="#1b1b1b"
+						stroke-width="3"
+						fill="none"
+						stroke-linecap="round"></path>
+					<path
+						d="M210 254 Q220 246 230 254"
+						stroke="#1b1b1b"
+						stroke-width="3"
+						fill="none"
+						stroke-linecap="round"></path>
+				</g>
+				<!-- Eyes: panic -->
+				<g class="ck-eyes-panic">
+					<circle cx="180" cy="252" r="8.5" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"
+					></circle>
+					<circle cx="181" cy="253" r="3.5" fill="#1b1b1b"></circle>
+					<circle cx="220" cy="252" r="8.5" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"
+					></circle>
+					<circle cx="219" cy="253" r="3.5" fill="#1b1b1b"></circle>
+				</g>
+				<!-- Eyes: dots (recover) -->
+				<g class="ck-eyes-dots">
+					<line
+						x1="172"
+						y1="252"
+						x2="188"
+						y2="252"
+						stroke="#1b1b1b"
+						stroke-width="3"
+						stroke-linecap="round"></line>
+					<line
+						x1="212"
+						y1="252"
+						x2="228"
+						y2="252"
+						stroke="#1b1b1b"
+						stroke-width="3"
+						stroke-linecap="round"></line>
+				</g>
+				<!-- Mustache -->
+				<path
+					d="M160 287 Q178 278 196 292 L200 289 L204 292 Q222 278 240 287 Q234 306 218 304 Q210 302 200 295 Q190 302 182 304 Q166 306 160 287 Z"
+					fill="#3a2416"
+					stroke="#2a1a12"
+					stroke-width="1.5"
+					stroke-linejoin="round"></path>
+				<path
+					d="M168 286 Q180 283 194 294"
+					stroke="#2a1a12"
+					stroke-width="0.7"
+					fill="none"
+					opacity="0.5"></path>
+				<path
+					d="M232 286 Q220 283 206 294"
+					stroke="#2a1a12"
+					stroke-width="0.7"
+					fill="none"
+					opacity="0.5"></path>
+				<!-- Mouths -->
+				<path
+					class="ck-mouth-smile"
+					d="M184 313 Q200 325 216 313"
+					stroke="#1b1b1b"
+					stroke-width="3"
+					fill="none"
+					stroke-linecap="round"></path>
+				<ellipse class="ck-mouth-o" cx="200" cy="315" rx="7" ry="10" fill="#4a1414"></ellipse>
+				<line
+					class="ck-mouth-flat"
+					x1="188"
+					y1="314"
+					x2="212"
+					y2="314"
+					stroke="#1b1b1b"
+					stroke-width="3"
+					stroke-linecap="round"></line>
+				<!-- Sweat drop -->
+				<g class="ck-sweat">
+					<path
+						d="M256 224 Q250 238 256 245 Q262 238 256 224 Z"
+						fill="#8ec5e6"
+						stroke="#3a6d8a"
+						stroke-width="1"></path>
+				</g>
+				<!-- Hat -->
+				<g class="ck-hat">
+					<rect
+						x="150"
+						y="208"
+						width="100"
+						height="22"
+						rx="3"
+						fill="#ffffff"
+						stroke="#1b1b1b"
+						stroke-width="2.5"></rect>
+					<ellipse cx="167" cy="172" rx="28" ry="38" fill="#ffffff" stroke="#1b1b1b" stroke-width="2.5"
+					></ellipse>
+					<ellipse cx="233" cy="172" rx="28" ry="38" fill="#ffffff" stroke="#1b1b1b" stroke-width="2.5"
+					></ellipse>
+					<ellipse cx="200" cy="150" rx="32" ry="42" fill="#ffffff" stroke="#1b1b1b" stroke-width="2.5"
+					></ellipse>
+					<!-- Red pin -->
+					<circle cx="200" cy="216" r="3" fill="#B71C1C"></circle>
+				</g>
+			</g>
+		</svg>
+	</div>
+
+	{label && (
+		<figcaption class="chef-caption">
+			<span class="chef-caption__label">{label}</span>
+			{sub && <span class="chef-caption__sub">{sub}</span>}
+		</figcaption>
+	)}
+</figure>
+
+<style>
+	.chef-stage {
+		position: relative;
+		margin: 0;
+		width: 100%;
+		max-width: 520px;
+	}
+
+	.chef-stage__plate {
+		position: relative;
+		aspect-ratio: 400 / 560;
+		width: 100%;
+	}
+
+	.chef-svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.chef-caption {
+		margin-top: 1rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.2rem;
+		text-align: center;
+	}
+	.chef-caption__label {
+		font-family: var(--font-script);
+		font-size: 1.35rem;
+		color: var(--red-deep);
+		line-height: 1;
+	}
+	.chef-caption__sub {
+		font-family: var(--font-body);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.2em;
+		color: var(--smoke);
+	}
+
+	/* Defaults — hide state-specific parts */
+	.chef-svg :global(.ck-eyes-happy),
+	.chef-svg :global(.ck-eyes-panic),
+	.chef-svg :global(.ck-eyes-dots),
+	.chef-svg :global(.ck-mouth-smile),
+	.chef-svg :global(.ck-mouth-o),
+	.chef-svg :global(.ck-mouth-flat),
+	.chef-svg :global(.ck-steam),
+	.chef-svg :global(.ck-pan),
+	.chef-svg :global(.ck-flame),
+	.chef-svg :global(.ck-smoke),
+	.chef-svg :global(.ck-wine-bottle),
+	.chef-svg :global(.ck-wine-spill),
+	.chef-svg :global(.ck-dish),
+	.chef-svg :global(.ck-sweat),
+	.chef-svg :global(.ck-sparkles) {
+		opacity: 0;
+		transition:
+			opacity 0.7s var(--ease-butter),
+			transform 0.8s var(--ease-butter);
+	}
+
+	.chef-svg :global(.ck-wine-bottle) {
+		transform-box: fill-box;
+		transform-origin: 50% 100%;
+	}
+
+	/* CALM — peaceful, smile, nothing in hands */
+	.chef-scene-calm .chef-svg :global(.ck-eyes-happy),
+	.chef-scene-calm .chef-svg :global(.ck-mouth-smile) {
+		opacity: 1;
+	}
+
+	/* PREP — smile + pan + steam */
+	.chef-scene-prep .chef-svg :global(.ck-eyes-happy),
+	.chef-scene-prep .chef-svg :global(.ck-mouth-smile),
+	.chef-scene-prep .chef-svg :global(.ck-pan),
+	.chef-scene-prep .chef-svg :global(.ck-steam),
+	.chef-scene-prep .chef-svg :global(.ck-wine-bottle) {
+		opacity: 1;
+	}
+
+	/* PANIC — wide eyes, O, pan, flame, smoke */
+	.chef-scene-panic .chef-svg :global(.ck-eyes-panic),
+	.chef-scene-panic .chef-svg :global(.ck-mouth-o),
+	.chef-scene-panic .chef-svg :global(.ck-pan),
+	.chef-scene-panic .chef-svg :global(.ck-flame),
+	.chef-scene-panic .chef-svg :global(.ck-smoke) {
+		opacity: 1;
+	}
+	.chef-scene-panic .chef-svg :global(.ck-head) {
+		animation: ckShake 0.22s infinite alternate;
+		transform-box: fill-box;
+		transform-origin: center center;
+	}
+
+	/* SPILL — wide eyes, flat mouth, tilted bottle, wine pool */
+	.chef-scene-spill .chef-svg :global(.ck-eyes-panic),
+	.chef-scene-spill .chef-svg :global(.ck-mouth-flat),
+	.chef-scene-spill .chef-svg :global(.ck-wine-bottle),
+	.chef-scene-spill .chef-svg :global(.ck-wine-spill) {
+		opacity: 1;
+	}
+	.chef-scene-spill .chef-svg :global(.ck-wine-bottle) {
+		transform: rotate(92deg) translate(12px, 16px);
+	}
+
+	/* RECOVER — dots, flat, sweat, still holding pan */
+	.chef-scene-recover .chef-svg :global(.ck-eyes-dots),
+	.chef-scene-recover .chef-svg :global(.ck-mouth-flat),
+	.chef-scene-recover .chef-svg :global(.ck-pan),
+	.chef-scene-recover .chef-svg :global(.ck-sweat) {
+		opacity: 1;
+	}
+
+	/* TRIUMPH — happy, dish, sparkles */
+	.chef-scene-triumph .chef-svg :global(.ck-eyes-happy),
+	.chef-scene-triumph .chef-svg :global(.ck-mouth-smile),
+	.chef-scene-triumph .chef-svg :global(.ck-dish),
+	.chef-scene-triumph .chef-svg :global(.ck-sparkles),
+	.chef-scene-triumph .chef-svg :global(.ck-steam) {
+		opacity: 1;
+	}
+	.chef-scene-triumph .chef-svg :global(.ck-head) {
+		animation: ckBobHappy 2.4s var(--ease-butter) infinite;
+		transform-box: fill-box;
+		transform-origin: center 90%;
+	}
+
+	/* -------- Keyframes -------- */
+	@keyframes ckShake {
+		from {
+			transform: translate(-1.2px, -1px) rotate(-1.2deg);
+		}
+		to {
+			transform: translate(1.2px, 1.5px) rotate(1.2deg);
+		}
+	}
+	@keyframes ckBobHappy {
+		0%,
+		100% {
+			transform: translateY(0) rotate(-1deg);
+		}
+		50% {
+			transform: translateY(-5px) rotate(1deg);
+		}
+	}
+
+	.chef-svg :global(.steam-bubble) {
+		animation: ckRise 3.4s infinite ease-out;
+		transform-box: fill-box;
+		transform-origin: center center;
+	}
+	@keyframes ckRise {
+		0% {
+			transform: translateY(0) scale(1);
+			opacity: 0;
+		}
+		20% {
+			opacity: 0.85;
+		}
+		100% {
+			transform: translateY(-60px) scale(0.6);
+			opacity: 0;
+		}
+	}
+
+	.chef-svg :global(.ck-flame) {
+		animation: ckFlicker 0.22s infinite alternate;
+		transform-box: fill-box;
+		transform-origin: 50% 100%;
+	}
+	@keyframes ckFlicker {
+		from {
+			transform: scale(0.92, 0.9) rotate(-2deg);
+		}
+		to {
+			transform: scale(1.08, 1.12) rotate(2deg);
+		}
+	}
+
+	.chef-svg :global(.ck-smoke circle) {
+		animation: ckSmoke 4s infinite ease-in-out;
+		transform-box: fill-box;
+		transform-origin: center center;
+	}
+	.chef-svg :global(.ck-smoke circle:nth-child(2)) {
+		animation-delay: -1s;
+	}
+	.chef-svg :global(.ck-smoke circle:nth-child(3)) {
+		animation-delay: -2s;
+	}
+	.chef-svg :global(.ck-smoke circle:nth-child(4)) {
+		animation-delay: -2.8s;
+	}
+	@keyframes ckSmoke {
+		0%,
+		100% {
+			transform: translateY(0) scale(1);
+			opacity: 0.3;
+		}
+		50% {
+			transform: translateY(-16px) scale(1.15);
+			opacity: 0.55;
+		}
+	}
+
+	.chef-svg :global(.ck-sparkles .spark) {
+		animation: ckTwinkle 1.4s infinite alternate ease-in-out;
+		transform-box: fill-box;
+		transform-origin: center center;
+	}
+	.chef-svg :global(.ck-sparkles .s2) { animation-delay: -0.4s; }
+	.chef-svg :global(.ck-sparkles .s3) { animation-delay: -0.8s; }
+	.chef-svg :global(.ck-sparkles .s4) { animation-delay: -1s; }
+	.chef-svg :global(.ck-sparkles .s5) { animation-delay: -0.2s; }
+	@keyframes ckTwinkle {
+		from {
+			opacity: 0.25;
+			transform: scale(0.7);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1.2);
+		}
+	}
+
+	.chef-svg :global(.ck-sweat) {
+		animation: ckSweat 2s infinite ease-in-out;
+		transform-box: fill-box;
+		transform-origin: center top;
+	}
+	@keyframes ckSweat {
+		0%,
+		100% {
+			transform: translateY(-2px);
+		}
+		50% {
+			transform: translateY(4px);
+		}
+	}
+
+	.chef-svg :global(.wine-stream) {
+		stroke-dasharray: 120;
+		stroke-dashoffset: 120;
+		animation: ckPour 1.6s var(--ease-butter) forwards;
+	}
+	@keyframes ckPour {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+</style>

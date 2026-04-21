@@ -1,0 +1,553 @@
+---
+import Chef from "./Chef.astro";
+---
+
+<section class="scene scene-q3" id="scene-q3" data-scene-id="q3">
+	<div class="scene__inner">
+		<div class="scene__content" data-q3>
+			<p class="eyebrow reveal">Course III · The palate</p>
+			<h2 class="display reveal" data-delay="1">
+				Tell me how you <em>taste</em>.
+			</h2>
+			<p class="lede reveal" data-delay="2">
+				Slide the dials. The chef is listening intently, which is why he has
+				<em>apparently</em> just knocked over an entire bottle of Chianti. He swears he's fine.
+			</p>
+
+			<div class="q3-dials reveal" data-delay="3">
+				<fieldset class="q3-dial">
+					<legend>
+						<span class="q3-dial__title">Savory ↔ Sweet</span>
+						<span class="q3-dial__readout" data-q3-readout="sweet">balanced</span>
+					</legend>
+					<div class="q3-slider">
+						<div class="q3-slider__bar" data-track="sweet">
+							<div class="q3-slider__fill" data-q3-fill="sweet"></div>
+							<div class="q3-slider__ticks" aria-hidden="true">
+								<span></span><span></span><span></span><span></span><span></span>
+							</div>
+						</div>
+						<input
+							type="range"
+							min="0"
+							max="100"
+							value="50"
+							step="1"
+							class="q3-slider__input"
+							data-q3-input="sweet"
+							aria-label="Savory to sweet"
+						/>
+					</div>
+					<div class="q3-slider__labels">
+						<span>🧄 savory</span>
+						<span>honey 🍯</span>
+					</div>
+				</fieldset>
+
+				<fieldset class="q3-dial">
+					<legend>
+						<span class="q3-dial__title">Hearty ↔ Light</span>
+						<span class="q3-dial__readout" data-q3-readout="light">somewhere between</span>
+					</legend>
+					<div class="q3-slider">
+						<div class="q3-slider__bar" data-track="light">
+							<div class="q3-slider__fill" data-q3-fill="light"></div>
+							<div class="q3-slider__ticks" aria-hidden="true">
+								<span></span><span></span><span></span><span></span><span></span>
+							</div>
+						</div>
+						<input
+							type="range"
+							min="0"
+							max="100"
+							value="50"
+							step="1"
+							class="q3-slider__input"
+							data-q3-input="light"
+							aria-label="Hearty to light"
+						/>
+					</div>
+					<div class="q3-slider__labels">
+						<span>🍖 hearty</span>
+						<span>fresh 🥗</span>
+					</div>
+				</fieldset>
+
+				<fieldset class="q3-dial">
+					<legend>
+						<span class="q3-dial__title">Spice tolerance</span>
+						<span class="q3-dial__readout" data-q3-readout="spice">easy does it</span>
+					</legend>
+					<div class="q3-slider">
+						<div class="q3-slider__bar" data-track="spice">
+							<div class="q3-slider__fill" data-q3-fill="spice"></div>
+							<div class="q3-slider__ticks" aria-hidden="true">
+								<span></span><span></span><span></span><span></span><span></span>
+							</div>
+						</div>
+						<input
+							type="range"
+							min="0"
+							max="100"
+							value="25"
+							step="1"
+							class="q3-slider__input"
+							data-q3-input="spice"
+							aria-label="Spice tolerance"
+						/>
+					</div>
+					<div class="q3-slider__labels">
+						<span>🥛 mild</span>
+						<span>inferno 🌶️🌶️🌶️</span>
+					</div>
+				</fieldset>
+
+				<div class="q3-toggle-row">
+					<p class="q3-toggle-row__prompt">And — savory desserts. Dealbreaker or delight?</p>
+					<div class="q3-chips" role="radiogroup" aria-label="Savory desserts">
+						<button
+							type="button"
+							class="chip is-on"
+							data-q3-dessert="delight"
+							role="radio"
+							aria-checked="true"
+						>
+							<span>🧀</span> Delight me
+						</button>
+						<button
+							type="button"
+							class="chip"
+							data-q3-dessert="please-no"
+							role="radio"
+							aria-checked="false"
+						>
+							<span>🙅</span> Please, no
+						</button>
+						<button
+							type="button"
+							class="chip"
+							data-q3-dessert="brave"
+							role="radio"
+							aria-checked="false"
+						>
+							<span>🫣</span> I'll be brave
+						</button>
+					</div>
+				</div>
+
+				<div class="q3-signature" data-q3-signature>
+					<span class="q3-signature__label">your palate, today:</span>
+					<p class="q3-signature__text" data-q3-sigtext>
+						balanced, somewhere between, and gentle on spice.
+					</p>
+				</div>
+			</div>
+
+			<div class="q3-submit reveal" data-delay="4">
+				<a class="stamp is-ready" href="#scene-q4" data-q3-continue>
+					<span>Pick a night</span>
+					<span aria-hidden="true">→</span>
+				</a>
+				<span class="hand">the chef is already sweating</span>
+			</div>
+		</div>
+
+		<div class="scene__stage">
+			<div class="q3-tableau reveal" data-delay="2">
+				<div class="q3-glass" aria-hidden="true">
+					<div class="q3-glass__bowl">
+						<div class="q3-glass__wine" data-q3-wine></div>
+					</div>
+					<div class="q3-glass__stem"></div>
+					<div class="q3-glass__base"></div>
+				</div>
+				<div class="q3-dish-preview" aria-hidden="true">
+					<div class="q3-dish-preview__plate">
+						<span class="q3-dish-preview__savory" data-q3-vis="savory">🧄</span>
+						<span class="q3-dish-preview__sweet" data-q3-vis="sweet">🍯</span>
+						<span class="q3-dish-preview__hearty" data-q3-vis="hearty">🍖</span>
+						<span class="q3-dish-preview__light" data-q3-vis="light">🥗</span>
+						<span class="q3-dish-preview__spice" data-q3-vis="spice">🌶️</span>
+					</div>
+				</div>
+				<Chef scene="spill" label="je suis un désastre" sub="course III" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-q3]");
+	if (root) {
+		const inputs = root.querySelectorAll<HTMLInputElement>("[data-q3-input]");
+		const fills = {
+			sweet: root.querySelector<HTMLElement>("[data-q3-fill='sweet']"),
+			light: root.querySelector<HTMLElement>("[data-q3-fill='light']"),
+			spice: root.querySelector<HTMLElement>("[data-q3-fill='spice']"),
+		};
+		const readouts = {
+			sweet: root.querySelector<HTMLElement>("[data-q3-readout='sweet']"),
+			light: root.querySelector<HTMLElement>("[data-q3-readout='light']"),
+			spice: root.querySelector<HTMLElement>("[data-q3-readout='spice']"),
+		};
+		const sigText = root.querySelector<HTMLElement>("[data-q3-sigtext]");
+		const dessertBtns = root.querySelectorAll<HTMLButtonElement>("[data-q3-dessert]");
+		const wine = root.querySelector<HTMLElement>("[data-q3-wine]");
+
+		const state = { sweet: 50, light: 50, spice: 25, dessert: "delight" };
+
+		const labelFor = (axis: "sweet" | "light" | "spice", val: number) => {
+			if (axis === "sweet") {
+				if (val < 15) return "savory to the bone";
+				if (val < 40) return "leaning savory";
+				if (val < 60) return "balanced";
+				if (val < 85) return "sweet tooth activated";
+				return "sugar · sugar · sugar";
+			}
+			if (axis === "light") {
+				if (val < 15) return "stew me please";
+				if (val < 40) return "hearty over here";
+				if (val < 60) return "somewhere between";
+				if (val < 85) return "leaning light";
+				return "salad with a view";
+			}
+			if (val < 10) return "milk and manners";
+			if (val < 35) return "easy does it";
+			if (val < 60) return "a whisper of heat";
+			if (val < 85) return "bring the chili";
+			return "inferno / send help";
+		};
+
+		const render = () => {
+			(["sweet", "light", "spice"] as const).forEach((k) => {
+				const v = state[k];
+				if (fills[k]) fills[k]!.style.width = `${v}%`;
+				if (readouts[k]) readouts[k]!.textContent = labelFor(k, v);
+			});
+			if (sigText) {
+				sigText.innerHTML = `
+					<em>${labelFor("sweet", state.sweet)}</em>,
+					<em>${labelFor("light", state.light)}</em>,
+					and <em>${labelFor("spice", state.spice)}</em>.
+					Savory desserts? <em>${state.dessert === "delight" ? "yes, delight me" : state.dessert === "please-no" ? "please, no" : "I'll be brave"}</em>.
+				`;
+			}
+			if (wine) {
+				wine.style.setProperty("--wine-level", `${40 + state.sweet * 0.3}%`);
+				wine.style.setProperty(
+					"--wine-tilt",
+					`${(state.light - 50) * 0.5}deg`
+				);
+			}
+
+			window.dispatchEvent(
+				new CustomEvent("dinner:update", {
+					detail: {
+						palette: {
+							sweet: state.sweet,
+							light: state.light,
+							spice: state.spice,
+							sweetLabel: labelFor("sweet", state.sweet),
+							lightLabel: labelFor("light", state.light),
+							spiceLabel: labelFor("spice", state.spice),
+							dessert: state.dessert,
+						},
+					},
+				})
+			);
+		};
+
+		inputs.forEach((input) => {
+			input.addEventListener("input", () => {
+				const key = input.dataset.q3Input as "sweet" | "light" | "spice";
+				state[key] = parseInt(input.value, 10);
+				render();
+			});
+		});
+
+		dessertBtns.forEach((btn) => {
+			btn.addEventListener("click", () => {
+				state.dessert = btn.dataset.q3Dessert!;
+				dessertBtns.forEach((b) => {
+					const on = b === btn;
+					b.classList.toggle("is-on", on);
+					b.setAttribute("aria-checked", String(on));
+				});
+				render();
+			});
+		});
+
+		render();
+	}
+</script>
+
+<style>
+	.scene-q3 {
+		background:
+			radial-gradient(circle at 20% 80%, rgba(92, 10, 10, 0.15), transparent 50%),
+			linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+	}
+
+	.q3-dials {
+		margin-top: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem;
+	}
+
+	.q3-dial {
+		border: none;
+		padding: 0;
+		margin: 0;
+	}
+	.q3-dial legend {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		width: 100%;
+		padding: 0;
+	}
+	.q3-dial__title {
+		font-family: var(--font-serif);
+		font-weight: 700;
+		font-size: 1rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+	}
+	.q3-dial__readout {
+		font-family: var(--font-script);
+		color: var(--red-deep);
+		font-size: 1.3rem;
+		line-height: 1;
+	}
+
+	.q3-slider {
+		position: relative;
+		margin-top: 0.65rem;
+	}
+	.q3-slider__bar {
+		position: relative;
+		height: 10px;
+		border-radius: 999px;
+		background: var(--paper-deep);
+		border: 1.5px solid var(--charcoal);
+		overflow: hidden;
+	}
+	.q3-slider__fill {
+		position: absolute;
+		inset: 0;
+		width: 50%;
+		background: linear-gradient(90deg, var(--red-wine), var(--red-primary), var(--red-bright));
+		transition: width 0.15s linear;
+	}
+	.q3-slider__ticks {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0 6px;
+		pointer-events: none;
+	}
+	.q3-slider__ticks span {
+		width: 1px;
+		height: 6px;
+		background: rgba(22, 20, 20, 0.3);
+	}
+	.q3-slider__input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 32px;
+		margin: -11px 0;
+		background: transparent;
+		cursor: pointer;
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	.q3-slider__input::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 28px;
+		height: 28px;
+		background: var(--cream);
+		border: 2.5px solid var(--charcoal);
+		border-radius: 50%;
+		cursor: grab;
+		box-shadow: 2px 2px 0 var(--red-primary);
+		transition: transform 0.15s var(--ease-snap);
+	}
+	.q3-slider__input::-webkit-slider-thumb:active {
+		transform: scale(1.15);
+		cursor: grabbing;
+	}
+	.q3-slider__input::-moz-range-thumb {
+		width: 28px;
+		height: 28px;
+		background: var(--cream);
+		border: 2.5px solid var(--charcoal);
+		border-radius: 50%;
+		cursor: grab;
+	}
+
+	.q3-slider__labels {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 0.45rem;
+		font-size: 0.78rem;
+		color: var(--ash);
+		font-family: var(--font-body);
+	}
+
+	.q3-toggle-row {
+		margin-top: 0.5rem;
+	}
+	.q3-toggle-row__prompt {
+		font-family: var(--font-serif);
+		font-weight: 700;
+		font-size: 1rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		margin-bottom: 0.7rem;
+	}
+	.q3-chips {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.q3-signature {
+		margin-top: 1rem;
+		padding: 1rem 1.2rem;
+		border-left: 3px solid var(--red-primary);
+		background: var(--paper);
+	}
+	.q3-signature__label {
+		display: block;
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.28em;
+		color: var(--ash);
+		margin-bottom: 0.2rem;
+	}
+	.q3-signature__text {
+		font-family: var(--font-script);
+		font-size: 1.4rem;
+		color: var(--red-deep);
+		line-height: 1.3;
+	}
+	.q3-signature__text :global(em) {
+		font-style: italic;
+		color: var(--red-primary);
+	}
+
+	.q3-submit {
+		margin-top: 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	[data-q3-continue] {
+		text-decoration: none;
+	}
+
+	/* Stage */
+	.q3-tableau {
+		position: relative;
+	}
+	.q3-glass {
+		position: absolute;
+		top: -1rem;
+		right: 0.5rem;
+		width: 90px;
+		height: 180px;
+		z-index: 3;
+		transform: rotate(-32deg);
+		transform-origin: 50% 100%;
+		animation: q3Tilt 5s infinite ease-in-out;
+	}
+	@keyframes q3Tilt {
+		0%, 100% { transform: rotate(-32deg); }
+		50% { transform: rotate(-38deg); }
+	}
+	.q3-glass__bowl {
+		width: 70px;
+		height: 80px;
+		border: 2.5px solid var(--charcoal);
+		border-radius: 0 0 35px 35px;
+		background: rgba(250, 244, 234, 0.5);
+		overflow: hidden;
+		position: relative;
+		margin: 0 auto;
+	}
+	.q3-glass__wine {
+		--wine-level: 70%;
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: var(--wine-level);
+		background: linear-gradient(180deg, var(--red-primary), var(--red-wine));
+		transition: height 0.3s;
+	}
+	.q3-glass__wine::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 4px;
+		background: var(--red-bright);
+		opacity: 0.8;
+	}
+	.q3-glass__stem {
+		width: 3px;
+		height: 60px;
+		background: var(--charcoal);
+		margin: 0 auto;
+	}
+	.q3-glass__base {
+		width: 48px;
+		height: 4px;
+		background: var(--charcoal);
+		border-radius: 2px;
+		margin: 0 auto;
+	}
+
+	.q3-dish-preview {
+		position: absolute;
+		bottom: 12rem;
+		left: -0.5rem;
+		z-index: 3;
+		pointer-events: none;
+	}
+	.q3-dish-preview__plate {
+		width: 110px;
+		height: 110px;
+		border-radius: 50%;
+		background: var(--cream);
+		border: 2px solid var(--charcoal);
+		box-shadow: var(--shadow-soft);
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 1fr 1fr 1fr;
+		place-items: center;
+		padding: 0.8rem;
+		font-size: 1.4rem;
+		animation: q3DishFloat 4s infinite ease-in-out;
+	}
+	@keyframes q3DishFloat {
+		0%, 100% { transform: translateY(0) rotate(-3deg); }
+		50% { transform: translateY(-5px) rotate(-1deg); }
+	}
+	.q3-dish-preview__plate > span {
+		grid-column: span 1;
+	}
+	.q3-dish-preview__spice {
+		grid-column: span 2;
+	}
+
+	@media (max-width: 960px) {
+		.q3-glass, .q3-dish-preview { display: none; }
+	}
+</style>

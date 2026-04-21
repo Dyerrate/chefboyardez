@@ -1,0 +1,160 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProgressRail from "../components/ProgressRail.astro";
+import Hero from "../components/Hero.astro";
+import Q1Name from "../components/Q1Name.astro";
+import Q2Cuisine from "../components/Q2Cuisine.astro";
+import Q3Palette from "../components/Q3Palette.astro";
+import Q4Day from "../components/Q4Day.astro";
+import WineRule from "../components/WineRule.astro";
+import Finale from "../components/Finale.astro";
+---
+
+<Layout>
+	<main class="stage">
+		<ProgressRail />
+		<div class="scenes">
+			<Hero />
+			<div class="scene-divider" aria-hidden="true"></div>
+			<Q1Name />
+			<div class="scene-divider" aria-hidden="true"></div>
+			<Q2Cuisine />
+			<div class="scene-divider" aria-hidden="true"></div>
+			<Q3Palette />
+			<div class="scene-divider" aria-hidden="true"></div>
+			<Q4Day />
+			<div class="scene-divider" aria-hidden="true"></div>
+			<WineRule />
+			<div class="scene-divider" aria-hidden="true"></div>
+			<Finale />
+		</div>
+		<footer class="sitefoot">
+			<span>— fin —</span>
+			<span class="hand">a one-night-only engagement · with love from chef boyrdez</span>
+		</footer>
+	</main>
+
+	<script>
+		// ---------- Shared dinner state ----------
+		type DinnerState = {
+			name?: string;
+			solo?: boolean;
+			dateName?: string | null;
+			cuisines?: (string | null)[];
+			palette?: Record<string, unknown>;
+			day?: { iso?: string; pretty?: string };
+			bringing?: string;
+		};
+		const dinner: DinnerState = ((window as any).__dinner ??= {});
+
+		window.addEventListener("dinner:update", (e) => {
+			const detail = (e as CustomEvent).detail ?? {};
+			Object.assign(dinner, detail);
+		});
+
+		// ---------- Reveal on scroll ----------
+		const reveals = document.querySelectorAll<HTMLElement>(".reveal");
+		if ("IntersectionObserver" in window) {
+			const revealIO = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("is-in");
+							revealIO.unobserve(entry.target);
+						}
+					});
+				},
+				{ rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
+			);
+			reveals.forEach((el) => revealIO.observe(el));
+		} else {
+			reveals.forEach((el) => el.classList.add("is-in"));
+		}
+
+		// ---------- Active scene tracking ----------
+		const scenes = document.querySelectorAll<HTMLElement>("[data-scene-id]");
+		const railSteps = document.querySelectorAll<HTMLElement>("[data-rail-step]");
+		const sceneIds = Array.from(scenes).map((s) => s.dataset.sceneId!);
+
+		const setActive = (id: string) => {
+			const idx = sceneIds.indexOf(id);
+			railSteps.forEach((step) => {
+				const stepId = step.dataset.railStep!;
+				const stepIdx = sceneIds.indexOf(stepId);
+				step.classList.remove("is-current", "is-passed");
+				if (stepIdx === idx) step.classList.add("is-current");
+				else if (stepIdx < idx) step.classList.add("is-passed");
+			});
+			document.documentElement.dataset.activeScene = id;
+		};
+
+		if ("IntersectionObserver" in window) {
+			const sceneIO = new IntersectionObserver(
+				(entries) => {
+					// Use the most-visible scene
+					let best: IntersectionObserverEntry | null = null;
+					entries.forEach((entry) => {
+						if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+							best = entry;
+						}
+					});
+					if (best) {
+						const id = (best as IntersectionObserverEntry).target.getAttribute("data-scene-id");
+						if (id) setActive(id);
+					}
+				},
+				{ threshold: [0.2, 0.4, 0.6] }
+			);
+			scenes.forEach((s) => sceneIO.observe(s));
+		}
+
+		// ---------- Subtle parallax for ornaments ----------
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			let ticking = false;
+			window.addEventListener(
+				"scroll",
+				() => {
+					if (ticking) return;
+					ticking = true;
+					requestAnimationFrame(() => {
+						const y = window.scrollY;
+						document.documentElement.style.setProperty("--scroll-y", String(y));
+						ticking = false;
+					});
+				},
+				{ passive: true }
+			);
+		}
+	</script>
+</Layout>
+
+<style>
+	.stage {
+		position: relative;
+	}
+	.scenes {
+		position: relative;
+		z-index: 2;
+	}
+	.sitefoot {
+		position: relative;
+		z-index: 2;
+		padding: 4rem 2rem 3rem;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--ash);
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 0.82rem;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+	.sitefoot .hand {
+		font-size: 1.1rem;
+		text-transform: none;
+		letter-spacing: 0;
+	}
+</style>

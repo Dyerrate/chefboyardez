@@ -1,0 +1,298 @@
+---
+import Chef from "./Chef.astro";
+---
+
+<section class="scene scene-hero" id="scene-hero" data-scene-id="hero">
+	<div class="hero-ornament hero-ornament--tl" aria-hidden="true">
+		<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+			<path d="M2 2 L2 40 M2 2 L40 2" stroke="currentColor" stroke-width="2" fill="none"></path>
+			<circle cx="2" cy="2" r="3" fill="currentColor"></circle>
+		</svg>
+	</div>
+	<div class="hero-ornament hero-ornament--tr" aria-hidden="true">
+		<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+			<path d="M78 2 L78 40 M78 2 L40 2" stroke="currentColor" stroke-width="2" fill="none"></path>
+			<circle cx="78" cy="2" r="3" fill="currentColor"></circle>
+		</svg>
+	</div>
+
+	<div class="scene__inner hero-inner">
+		<div class="scene__content">
+			<p class="eyebrow reveal" data-delay="0">Private Table · By Reservation</p>
+			<h1 class="display reveal" data-delay="1">
+				You are <em>cordially</em> invited to the kitchen of
+				<span class="script">Chef Boyrdez.</span>
+			</h1>
+			<p class="lede reveal" data-delay="2">
+				A single-serve dinner. One night. One table. A slightly panicked cook who swears he's got it
+				under control. Answer a few questions below and we'll season the evening to your taste.
+			</p>
+
+			<div class="hero-signoff reveal" data-delay="3">
+				<div class="hero-signoff__stamp">
+					<span>RSVP</span>
+					<small>v. 1</small>
+				</div>
+				<p class="hand">
+					— scroll on, <br /><span class="hero-signoff__ink">mon ami</span>
+				</p>
+			</div>
+
+			<a class="hero-scroll reveal" data-delay="4" href="#scene-q1" aria-label="Begin the questions">
+				<span class="hero-scroll__label">Begin the tasting</span>
+				<span class="hero-scroll__arrow">
+					<svg viewBox="0 0 20 40" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M10 2 L10 34 M4 28 L10 34 L16 28"
+							stroke="currentColor"
+							stroke-width="2"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"></path>
+					</svg>
+				</span>
+			</a>
+		</div>
+
+		<div class="scene__stage">
+			<div class="hero-frame reveal" data-delay="2">
+				<div class="hero-frame__inner">
+					<div class="menu-card" aria-hidden="true">
+						<div class="menu-card__head">
+							<span class="menu-card__flourish">✦</span>
+							<span class="menu-card__label">Ce soir</span>
+							<span class="menu-card__flourish">✦</span>
+						</div>
+						<h3 class="menu-card__title">La Carte</h3>
+						<ul class="menu-card__list">
+							<li><span>Whoever you are</span><span class="dots"></span><span>Course I</span></li>
+							<li><span>Three cuisines</span><span class="dots"></span><span>Course II</span></li>
+							<li><span>Your palate</span><span class="dots"></span><span>Course III</span></li>
+							<li><span>Your calendar</span><span class="dots"></span><span>Course IV</span></li>
+							<li><span>Your reservation</span><span class="dots"></span><span>Digestif</span></li>
+						</ul>
+						<div class="menu-card__foot">
+							<span>Doors, 6:30 · sharp</span><span>No exceptions</span>
+						</div>
+					</div>
+					<Chef scene="calm" label="yours truly," sub="Chef Boyrdez" />
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.scene-hero {
+		background:
+			radial-gradient(circle at 50% 30%, rgba(183, 28, 28, 0.08), transparent 55%),
+			linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+		overflow: hidden;
+		padding-top: 7rem;
+	}
+
+	.hero-inner {
+		position: relative;
+	}
+
+	.hero-ornament {
+		position: absolute;
+		width: 80px;
+		height: 80px;
+		color: var(--red-primary);
+		pointer-events: none;
+		z-index: 1;
+	}
+	.hero-ornament--tl {
+		top: 2.5rem;
+		left: 2.5rem;
+	}
+	.hero-ornament--tr {
+		top: 2.5rem;
+		right: 2.5rem;
+	}
+
+	.hero-signoff {
+		display: flex;
+		align-items: center;
+		gap: 1.6rem;
+		margin: 2.4rem 0 2rem;
+	}
+	.hero-signoff__stamp {
+		width: 78px;
+		height: 78px;
+		border-radius: 50%;
+		border: 2.5px solid var(--red-primary);
+		display: grid;
+		place-items: center;
+		color: var(--red-primary);
+		font-family: var(--font-serif);
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		transform: rotate(-9deg);
+		position: relative;
+		flex-shrink: 0;
+	}
+	.hero-signoff__stamp::before,
+	.hero-signoff__stamp::after {
+		content: "";
+		position: absolute;
+		inset: 4px;
+		border: 1.5px dashed var(--red-primary);
+		border-radius: 50%;
+		opacity: 0.5;
+	}
+	.hero-signoff__stamp span {
+		font-size: 1.1rem;
+	}
+	.hero-signoff__stamp small {
+		display: block;
+		font-size: 0.58rem;
+		letter-spacing: 0.2em;
+		margin-top: 2px;
+	}
+	.hero-signoff__ink {
+		font-style: italic;
+		color: var(--red-primary);
+	}
+
+	.hero-scroll {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		text-decoration: none;
+		color: var(--charcoal);
+		font-family: var(--font-body);
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.28em;
+		font-weight: 700;
+		padding: 0.9rem 1.25rem;
+		border: 1.5px solid var(--charcoal);
+		border-radius: 999px;
+		transition: background 0.3s, color 0.3s, transform 0.3s var(--ease-snap);
+	}
+	.hero-scroll:hover {
+		background: var(--charcoal);
+		color: var(--cream);
+		transform: translateY(-2px);
+	}
+	.hero-scroll__arrow {
+		display: block;
+		width: 14px;
+		height: 22px;
+		animation: heroArrow 1.8s infinite ease-in-out;
+	}
+	.hero-scroll__arrow svg {
+		width: 100%;
+		height: 100%;
+	}
+	@keyframes heroArrow {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(4px); }
+	}
+
+	/* Stage */
+	.hero-frame {
+		position: relative;
+		width: 100%;
+	}
+	.hero-frame__inner {
+		position: relative;
+	}
+
+	.menu-card {
+		position: absolute;
+		z-index: 2;
+		top: 1.5rem;
+		left: -2.5rem;
+		width: 270px;
+		background: var(--cream);
+		border: 1.5px solid var(--charcoal);
+		padding: 1.4rem 1.5rem 1rem;
+		transform: rotate(-4deg);
+		box-shadow: var(--shadow-soft);
+		font-family: var(--font-serif);
+		animation: cardFloat 6s ease-in-out infinite;
+	}
+	@keyframes cardFloat {
+		0%, 100% { transform: rotate(-4deg) translateY(0); }
+		50% { transform: rotate(-3deg) translateY(-6px); }
+	}
+	.menu-card__head {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.8rem;
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.3em;
+		color: var(--red-primary);
+		margin-bottom: 0.3rem;
+		font-family: var(--font-body);
+		font-weight: 600;
+	}
+	.menu-card__flourish {
+		opacity: 0.7;
+	}
+	.menu-card__title {
+		text-align: center;
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.7rem;
+		margin-bottom: 1rem;
+		font-style: italic;
+		color: var(--charcoal);
+	}
+	.menu-card__list {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+		border-top: 1px dashed var(--smoke);
+		border-bottom: 1px dashed var(--smoke);
+		padding: 0.6rem 0;
+	}
+	.menu-card__list li {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.82rem;
+		padding: 0.2rem 0;
+		font-family: var(--font-body);
+	}
+	.menu-card__list li span:first-child {
+		color: var(--charcoal);
+	}
+	.menu-card__list li span:last-child {
+		color: var(--red-deep);
+		font-style: italic;
+		font-family: var(--font-serif);
+		font-size: 0.78rem;
+	}
+	.dots {
+		flex: 1;
+		border-bottom: 1.5px dotted var(--ash);
+		margin: 0 0.2rem 5px;
+	}
+	.menu-card__foot {
+		display: flex;
+		justify-content: space-between;
+		font-family: var(--font-body);
+		font-size: 0.68rem;
+		color: var(--ash);
+		font-style: italic;
+	}
+
+	@media (max-width: 960px) {
+		.hero-ornament {
+			display: none;
+		}
+		.menu-card {
+			position: relative;
+			top: 0;
+			left: 0;
+			margin: 0 auto 1.5rem;
+			transform: rotate(-2deg);
+		}
+	}
+</style>

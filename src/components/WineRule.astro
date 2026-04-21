@@ -1,0 +1,381 @@
+---
+import Chef from "./Chef.astro";
+---
+
+<section class="scene scene-wine" id="scene-wine" data-scene-id="wine">
+	<div class="scene__inner scene__inner--wide">
+		<div class="scene__content">
+			<p class="eyebrow reveal">Interlude · House rules</p>
+			<h2 class="display reveal" data-delay="1">
+				Bring <em>nothing</em>. Except one thing.
+			</h2>
+			<p class="lede reveal" data-delay="2">
+				The chef handles everything. The table, the cutlery, the crisis with the hollandaise. All
+				you bring is <strong>wine, or a drink of your choice.</strong> One small bottle. One
+				beautiful gesture.
+			</p>
+
+			<div class="wine-rules reveal" data-delay="3">
+				<div class="wine-rule wine-rule--yes">
+					<span class="wine-rule__icon" aria-hidden="true">✓</span>
+					<div class="wine-rule__text">
+						<h3>Welcomed with open arms</h3>
+						<ul>
+							<li>A decent red. A decent white.</li>
+							<li>A cocktail you like.</li>
+							<li>Something non-alcoholic if you'd rather.</li>
+							<li>A story that pairs with it.</li>
+						</ul>
+					</div>
+				</div>
+				<div class="wine-rule wine-rule--no">
+					<span class="wine-rule__icon" aria-hidden="true">✕</span>
+					<div class="wine-rule__text">
+						<h3>Absolutely, mortally forbidden</h3>
+						<ul>
+							<li>
+								<strong>Canned drinks.</strong> <span class="wine-rule__aside">any of them.</span>
+							</li>
+							<li>
+								<strong>Bagged wine.</strong>
+								<span class="wine-rule__aside">we do not unbox vintages here.</span>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="wine-threat reveal" data-delay="4" role="note" aria-label="Humorous warning">
+				<div class="wine-threat__seal">
+					<span>!!</span>
+				</div>
+				<p class="wine-threat__text">
+					Break the rule and <em>you will be bagged</em>, and then
+					<em>canned</em>. In that order. Legally binding. Chef's orders.
+				</p>
+			</div>
+
+			<div class="wine-submit reveal" data-delay="5">
+				<div class="wine-bring">
+					<label class="wine-bring__label" for="wine-bring-input">
+						What are you bringing? <span class="hand">(optional, for sizzle)</span>
+					</label>
+					<input
+						type="text"
+						id="wine-bring-input"
+						class="ink-input"
+						placeholder="e.g. a dusty Chianti"
+						autocomplete="off"
+						maxlength="80"
+						data-wine-bring
+					/>
+				</div>
+				<a class="stamp" href="#scene-finale" data-wine-continue>
+					<span>Send it in</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</div>
+
+		<div class="scene__stage">
+			<div class="wine-tableau reveal" data-delay="2">
+				<div class="wine-props" aria-hidden="true">
+					<div class="wine-bag">
+						<div class="wine-bag__top"></div>
+						<div class="wine-bag__body">
+							<span>NO.</span>
+						</div>
+						<span class="wine-bag__label">bagged</span>
+					</div>
+					<div class="wine-can">
+						<div class="wine-can__top"></div>
+						<div class="wine-can__body">
+							<span>NO.</span>
+						</div>
+						<div class="wine-can__bottom"></div>
+						<span class="wine-can__label">canned</span>
+					</div>
+				</div>
+				<Chef scene="calm" label="respectfully, non" sub="house rule" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const bringInput = document.querySelector<HTMLInputElement>("[data-wine-bring]");
+	bringInput?.addEventListener("input", () => {
+		window.dispatchEvent(
+			new CustomEvent("dinner:update", {
+				detail: { bringing: bringInput.value.trim() },
+			})
+		);
+	});
+</script>
+
+<style>
+	.scene-wine {
+		background: linear-gradient(180deg, var(--paper) 0%, var(--red-wine) 120%);
+		color: var(--charcoal);
+		position: relative;
+	}
+	.scene-wine::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(circle at 90% 90%, rgba(92, 10, 10, 0.5), transparent 55%),
+			radial-gradient(circle at 10% 20%, rgba(183, 28, 28, 0.15), transparent 55%);
+		pointer-events: none;
+	}
+	.scene-wine .scene__inner {
+		position: relative;
+		z-index: 2;
+	}
+
+	.wine-rules {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		margin: 2rem 0 1.5rem;
+	}
+	@media (max-width: 700px) {
+		.wine-rules {
+			grid-template-columns: 1fr;
+		}
+	}
+	.wine-rule {
+		display: flex;
+		gap: 0.9rem;
+		padding: 1.1rem 1.2rem;
+		background: var(--cream);
+		border: 2px solid var(--charcoal);
+		box-shadow: var(--shadow-print);
+	}
+	.wine-rule__icon {
+		flex-shrink: 0;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.15rem;
+		line-height: 1;
+	}
+	.wine-rule--yes .wine-rule__icon {
+		background: var(--basil);
+		color: var(--cream);
+	}
+	.wine-rule--no .wine-rule__icon {
+		background: var(--red-primary);
+		color: var(--cream);
+	}
+	.wine-rule h3 {
+		font-family: var(--font-serif);
+		font-size: 1rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		margin-bottom: 0.45rem;
+		font-weight: 900;
+	}
+	.wine-rule ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		font-size: 0.92rem;
+		color: var(--ash);
+	}
+	.wine-rule ul li::before {
+		content: "— ";
+		color: var(--smoke);
+	}
+	.wine-rule__aside {
+		font-family: var(--font-script);
+		color: var(--red-deep);
+		margin-left: 0.3rem;
+	}
+
+	.wine-threat {
+		position: relative;
+		background: var(--charcoal);
+		color: var(--cream);
+		padding: 1.3rem 1.5rem 1.3rem 5rem;
+		border: 2px solid var(--red-primary);
+		box-shadow: 6px 6px 0 var(--red-primary);
+		margin: 1rem 0 2rem;
+	}
+	.wine-threat__seal {
+		position: absolute;
+		left: -18px;
+		top: 50%;
+		transform: translateY(-50%) rotate(-8deg);
+		width: 64px;
+		height: 64px;
+		border-radius: 50%;
+		background: var(--red-primary);
+		color: var(--cream);
+		display: grid;
+		place-items: center;
+		font-family: var(--font-serif);
+		font-size: 1.4rem;
+		font-weight: 900;
+		border: 2.5px solid var(--charcoal);
+		animation: wineSealSpin 8s linear infinite;
+	}
+	.wine-threat__seal::before {
+		content: "";
+		position: absolute;
+		inset: 5px;
+		border: 1.5px dashed var(--cream);
+		border-radius: 50%;
+	}
+	@keyframes wineSealSpin {
+		from { transform: translateY(-50%) rotate(-8deg); }
+		to { transform: translateY(-50%) rotate(352deg); }
+	}
+	.wine-threat__text {
+		font-family: var(--font-serif);
+		font-size: 1.15rem;
+		line-height: 1.4;
+	}
+	.wine-threat__text em {
+		font-style: italic;
+		color: var(--red-bright);
+		font-weight: 900;
+	}
+
+	.wine-submit {
+		display: flex;
+		align-items: flex-end;
+		gap: 1.5rem;
+		flex-wrap: wrap;
+	}
+	.wine-bring {
+		flex: 1;
+		min-width: 260px;
+	}
+	.wine-bring__label {
+		display: block;
+		font-family: var(--font-body);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.22em;
+		color: var(--ash);
+		margin-bottom: 0.5rem;
+	}
+	.wine-bring__label .hand {
+		text-transform: none;
+		letter-spacing: 0;
+		color: var(--red-deep);
+		font-size: 1rem;
+	}
+
+	[data-wine-continue] { text-decoration: none; }
+
+	/* Stage */
+	.wine-tableau {
+		position: relative;
+	}
+	.wine-props {
+		position: absolute;
+		top: 2rem;
+		right: -1rem;
+		z-index: 3;
+		display: flex;
+		gap: 1rem;
+		pointer-events: none;
+	}
+	.wine-bag,
+	.wine-can {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.wine-bag {
+		animation: wineBagSway 4s infinite ease-in-out;
+	}
+	.wine-bag__top {
+		width: 40px;
+		height: 14px;
+		background: var(--charcoal);
+		border-radius: 4px 4px 0 0;
+		box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.08);
+	}
+	.wine-bag__body {
+		width: 64px;
+		height: 86px;
+		background: #1b1b1b;
+		border: 1px solid #000;
+		border-radius: 2px 2px 12px 12px;
+		display: grid;
+		place-items: center;
+		color: var(--red-bright);
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.2rem;
+		letter-spacing: 0.1em;
+		position: relative;
+	}
+	.wine-bag__body::before {
+		content: "";
+		position: absolute;
+		inset: 4px;
+		border: 1.5px dashed rgba(250, 244, 234, 0.15);
+	}
+	.wine-bag__label,
+	.wine-can__label {
+		font-family: var(--font-script);
+		color: var(--cream);
+		text-shadow: 1px 1px 0 var(--charcoal);
+		font-size: 1rem;
+	}
+	@keyframes wineBagSway {
+		0%, 100% { transform: rotate(-2deg); }
+		50% { transform: rotate(2deg); }
+	}
+
+	.wine-can {
+		animation: wineCanRattle 0.2s infinite alternate;
+	}
+	.wine-can__top {
+		width: 48px;
+		height: 8px;
+		background: #9a9a9a;
+		border-radius: 24px / 4px;
+		border: 1px solid #555;
+	}
+	.wine-can__body {
+		width: 52px;
+		height: 75px;
+		background: linear-gradient(90deg, #dcdcdc 0%, #b5b5b5 50%, #dcdcdc 100%);
+		border: 1px solid #555;
+		display: grid;
+		place-items: center;
+		color: var(--red-primary);
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.2rem;
+	}
+	.wine-can__bottom {
+		width: 48px;
+		height: 6px;
+		background: #888;
+		border-radius: 24px / 3px;
+	}
+	@keyframes wineCanRattle {
+		from { transform: translate(-1px, 0) rotate(-1deg); }
+		to { transform: translate(1px, 1px) rotate(1deg); }
+	}
+
+	@media (max-width: 960px) {
+		.wine-props { position: relative; right: 0; justify-content: center; margin-bottom: 1rem; }
+	}
+</style>

@@ -1,0 +1,499 @@
+---
+import Chef from "./Chef.astro";
+
+const cuisines = [
+	{ id: "italian", label: "Italian", icon: "🍝", note: "pasta, love, garlic" },
+	{ id: "japanese", label: "Japanese", icon: "🍣", note: "precision, umami" },
+	{ id: "mexican", label: "Mexican", icon: "🌶️", note: "chili, lime, heat" },
+	{ id: "french", label: "French", icon: "🥐", note: "butter. butter. butter." },
+	{ id: "thai", label: "Thai", icon: "🍜", note: "sweet · sour · spicy" },
+	{ id: "indian", label: "Indian", icon: "🍛", note: "spice cabinet unleashed" },
+	{ id: "bbq", label: "Smokehouse BBQ", icon: "🔥", note: "low and slow" },
+	{ id: "med", label: "Mediterranean", icon: "🫒", note: "olive oil, charred" },
+	{ id: "chinese", label: "Chinese", icon: "🥟", note: "wok, steam, joy" },
+	{ id: "greek", label: "Greek", icon: "🥙", note: "lemon, oregano" },
+	{ id: "korean", label: "Korean", icon: "🍲", note: "fermented firepower" },
+	{ id: "spanish", label: "Spanish", icon: "🥘", note: "paella, jamón" },
+];
+---
+
+<section class="scene scene-q2" id="scene-q2" data-scene-id="q2">
+	<div class="scene__inner">
+		<div class="scene__content" data-q2>
+			<p class="eyebrow reveal">Course II · The rankings</p>
+			<h2 class="display reveal" data-delay="1">
+				Now rank your <em>top three</em> cuisines.
+			</h2>
+			<p class="lede reveal" data-delay="2">
+				Just tap three. First, second, third. The chef insists on knowing, even as he blackens a
+				skillet in the next room. (Don't worry, he meant to do that. Probably.)
+			</p>
+
+			<div class="q2-board reveal" data-delay="3">
+				<ol class="q2-podium" data-q2-podium>
+					<li class="q2-slot" data-slot="0">
+						<span class="q2-slot__rank">1st</span>
+						<span class="q2-slot__content">
+							<span class="q2-slot__ghost">tap a cuisine →</span>
+						</span>
+						<button class="q2-slot__x" aria-label="Clear first choice" hidden>×</button>
+					</li>
+					<li class="q2-slot" data-slot="1">
+						<span class="q2-slot__rank">2nd</span>
+						<span class="q2-slot__content">
+							<span class="q2-slot__ghost">…</span>
+						</span>
+						<button class="q2-slot__x" aria-label="Clear second choice" hidden>×</button>
+					</li>
+					<li class="q2-slot" data-slot="2">
+						<span class="q2-slot__rank">3rd</span>
+						<span class="q2-slot__content">
+							<span class="q2-slot__ghost">…</span>
+						</span>
+						<button class="q2-slot__x" aria-label="Clear third choice" hidden>×</button>
+					</li>
+				</ol>
+
+				<div class="q2-pool" role="listbox" aria-label="Cuisines">
+					{cuisines.map((c) => (
+						<button
+							class="q2-card"
+							type="button"
+							data-cuisine={c.id}
+							data-label={c.label}
+							data-icon={c.icon}
+							role="option"
+						>
+							<span class="q2-card__icon" aria-hidden="true">{c.icon}</span>
+							<span class="q2-card__label">{c.label}</span>
+							<span class="q2-card__note">{c.note}</span>
+						</button>
+					))}
+				</div>
+			</div>
+
+			<div class="q2-submit reveal" data-delay="4">
+				<a class="stamp" href="#scene-q3" data-q2-continue aria-disabled="true">
+					<span>Taste test</span>
+					<span aria-hidden="true">→</span>
+				</a>
+				<span class="hand q2-hint" data-q2-hint>pick three. any three.</span>
+			</div>
+		</div>
+
+		<div class="scene__stage">
+			<div class="q2-kitchen reveal" data-delay="2">
+				<div class="q2-cookbook" aria-hidden="true">
+					<div class="q2-cookbook__cover">
+						<span class="q2-cookbook__title">Boyrdez</span>
+						<span class="q2-cookbook__sub">Cookery for the
+							<br />Hopelessly Optimistic</span>
+						<span class="q2-cookbook__volume">vol. III</span>
+					</div>
+					<div class="q2-cookbook__stripes"></div>
+				</div>
+				<div class="q2-pages" aria-hidden="true">
+					<span class="q2-pages__p p1">recipe:</span>
+					<span class="q2-pages__p p2">???</span>
+					<span class="q2-pages__p p3">step 1:</span>
+					<span class="q2-pages__p p4">don't burn it</span>
+					<span class="q2-pages__p p5">step 2:</span>
+					<span class="q2-pages__p p6">burn it</span>
+				</div>
+				<Chef scene="panic" label="oh, sacre bleu" sub="course II" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-q2]");
+	if (root) {
+		const podium = root.querySelector<HTMLElement>("[data-q2-podium]");
+		const slots = Array.from(root.querySelectorAll<HTMLElement>(".q2-slot"));
+		const cards = Array.from(root.querySelectorAll<HTMLButtonElement>(".q2-card"));
+		const continueBtn = root.querySelector<HTMLAnchorElement>("[data-q2-continue]");
+		const hint = root.querySelector<HTMLElement>("[data-q2-hint]");
+
+		type Choice = { id: string; label: string; icon: string } | null;
+		const picks: Choice[] = [null, null, null];
+
+		const render = () => {
+			slots.forEach((slot, i) => {
+				const content = slot.querySelector<HTMLElement>(".q2-slot__content");
+				const x = slot.querySelector<HTMLButtonElement>(".q2-slot__x");
+				const pick = picks[i];
+				if (pick) {
+					slot.classList.add("is-filled");
+					if (content)
+						content.innerHTML = `<span class="q2-slot__icon">${pick.icon}</span><span class="q2-slot__label">${pick.label}</span>`;
+					if (x) x.hidden = false;
+				} else {
+					slot.classList.remove("is-filled");
+					if (content) {
+						const ghosts = ["tap a cuisine →", "…", "…"];
+						content.innerHTML = `<span class="q2-slot__ghost">${ghosts[i]}</span>`;
+					}
+					if (x) x.hidden = true;
+				}
+			});
+
+			const used = new Set(picks.filter(Boolean).map((p) => p!.id));
+			cards.forEach((c) => {
+				const id = c.dataset.cuisine!;
+				if (used.has(id)) c.classList.add("is-used");
+				else c.classList.remove("is-used");
+			});
+
+			const filled = picks.filter(Boolean).length;
+			const valid = filled === 3;
+			if (continueBtn) {
+				continueBtn.setAttribute("aria-disabled", String(!valid));
+				continueBtn.classList.toggle("is-ready", valid);
+			}
+			if (hint) {
+				if (filled === 0) hint.textContent = "pick three. any three.";
+				else if (filled === 1) hint.textContent = "two more · the chef waits";
+				else if (filled === 2) hint.textContent = "one more · almost there";
+				else hint.textContent = "excellent taste · ready when you are";
+			}
+
+			window.dispatchEvent(
+				new CustomEvent("dinner:update", {
+					detail: {
+						cuisines: picks.map((p) => p?.label ?? null),
+					},
+				})
+			);
+		};
+
+		const addPick = (card: HTMLButtonElement) => {
+			const id = card.dataset.cuisine!;
+			const already = picks.findIndex((p) => p?.id === id);
+			if (already >= 0) {
+				picks[already] = null;
+				compact();
+				render();
+				return;
+			}
+			const idx = picks.findIndex((p) => !p);
+			if (idx < 0) return;
+			picks[idx] = {
+				id,
+				label: card.dataset.label!,
+				icon: card.dataset.icon!,
+			};
+			card.classList.add("is-just-picked");
+			setTimeout(() => card.classList.remove("is-just-picked"), 600);
+			render();
+		};
+
+		const compact = () => {
+			const kept = picks.filter(Boolean) as NonNullable<Choice>[];
+			for (let i = 0; i < 3; i++) picks[i] = kept[i] ?? null;
+		};
+
+		const clearSlot = (i: number) => {
+			picks[i] = null;
+			compact();
+			render();
+		};
+
+		cards.forEach((c) => c.addEventListener("click", () => addPick(c)));
+		slots.forEach((slot, i) => {
+			slot.querySelector(".q2-slot__x")?.addEventListener("click", (e) => {
+				e.stopPropagation();
+				clearSlot(i);
+			});
+			slot.addEventListener("click", () => {
+				if (picks[i]) clearSlot(i);
+			});
+		});
+
+		continueBtn?.addEventListener("click", (e) => {
+			if (continueBtn.getAttribute("aria-disabled") === "true") e.preventDefault();
+		});
+
+		render();
+	}
+</script>
+
+<style>
+	.scene-q2 {
+		background:
+			radial-gradient(circle at 80% 20%, rgba(230, 57, 70, 0.1), transparent 45%),
+			linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+	}
+
+	.q2-board {
+		margin-top: 2rem;
+	}
+
+	.q2-podium {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: 0.75rem;
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.5rem;
+	}
+	.q2-slot {
+		position: relative;
+		border: 2px dashed var(--smoke);
+		border-radius: 14px;
+		padding: 0.9rem 0.9rem 1rem;
+		min-height: 110px;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		background: rgba(255, 255, 255, 0.3);
+		cursor: pointer;
+		transition:
+			border-color 0.3s,
+			background 0.3s,
+			transform 0.3s var(--ease-snap),
+			box-shadow 0.3s;
+	}
+	.q2-slot__rank {
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-style: italic;
+		color: var(--smoke);
+		font-size: 1rem;
+	}
+	.q2-slot__content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 0.35rem;
+	}
+	.q2-slot__ghost {
+		font-family: var(--font-script);
+		color: var(--smoke);
+		font-size: 1.15rem;
+	}
+	.q2-slot__x {
+		position: absolute;
+		top: 6px;
+		right: 10px;
+		background: none;
+		border: none;
+		font-size: 1.15rem;
+		cursor: pointer;
+		color: var(--red-deep);
+		font-family: var(--font-serif);
+		line-height: 1;
+		padding: 0;
+	}
+	.q2-slot__x:hover {
+		color: var(--red-primary);
+	}
+	.q2-slot.is-filled {
+		border-style: solid;
+		border-color: var(--charcoal);
+		background: var(--red-primary);
+		color: var(--cream);
+		transform: translate(-2px, -2px);
+		box-shadow: 4px 4px 0 var(--charcoal);
+	}
+	.q2-slot.is-filled .q2-slot__rank {
+		color: var(--paper);
+	}
+	.q2-slot.is-filled .q2-slot__x {
+		color: var(--cream);
+	}
+	.q2-slot :global(.q2-slot__icon) {
+		font-size: 1.8rem;
+	}
+	.q2-slot :global(.q2-slot__label) {
+		font-family: var(--font-serif);
+		font-weight: 900;
+		font-size: 1.15rem;
+		line-height: 1.05;
+	}
+	.q2-slot[data-slot="0"].is-filled::after {
+		content: "🥇";
+		position: absolute;
+		top: 6px;
+		left: 8px;
+		font-size: 1.1rem;
+	}
+
+	.q2-pool {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	.q2-card {
+		appearance: none;
+		background: var(--paper);
+		border: 1.5px solid var(--charcoal);
+		padding: 0.65rem 0.95rem;
+		border-radius: 12px;
+		cursor: pointer;
+		font-family: var(--font-body);
+		color: var(--charcoal);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.15rem;
+		text-align: left;
+		transition:
+			background 0.2s,
+			color 0.2s,
+			transform 0.22s var(--ease-snap),
+			box-shadow 0.22s,
+			opacity 0.3s;
+		min-width: 140px;
+	}
+	.q2-card:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 3px 3px 0 var(--charcoal);
+	}
+	.q2-card__icon {
+		font-size: 1.25rem;
+	}
+	.q2-card__label {
+		font-family: var(--font-serif);
+		font-weight: 700;
+		font-size: 0.96rem;
+	}
+	.q2-card__note {
+		font-family: var(--font-script);
+		font-size: 0.95rem;
+		color: var(--red-deep);
+		line-height: 1;
+	}
+	.q2-card.is-used {
+		opacity: 0.35;
+		background: var(--fog);
+	}
+	.q2-card.is-just-picked {
+		animation: q2Pop 0.6s var(--ease-snap);
+	}
+	@keyframes q2Pop {
+		0% { transform: scale(1); }
+		40% { transform: scale(1.12) rotate(-2deg); }
+		100% { transform: scale(1); }
+	}
+
+	.q2-submit {
+		margin-top: 1.6rem;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	[data-q2-continue] {
+		text-decoration: none;
+		pointer-events: auto;
+	}
+	[data-q2-continue][aria-disabled="true"] {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+	[data-q2-continue].is-ready {
+		animation: readyPulse 2s infinite;
+	}
+
+	/* Kitchen stage */
+	.q2-kitchen {
+		position: relative;
+	}
+	.q2-cookbook {
+		position: absolute;
+		top: 0.5rem;
+		left: -1rem;
+		width: 140px;
+		height: 180px;
+		background: #7f1212;
+		border: 2px solid #1b1b1b;
+		border-radius: 4px;
+		padding: 1rem 0.9rem;
+		color: var(--cream);
+		font-family: var(--font-serif);
+		box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2);
+		transform: rotate(-6deg);
+		animation: q2BookShake 3s infinite ease-in-out;
+		z-index: 3;
+	}
+	@keyframes q2BookShake {
+		0%, 100% { transform: rotate(-6deg) translateY(0); }
+		50% { transform: rotate(-7deg) translateY(-3px); }
+	}
+	.q2-cookbook__title {
+		display: block;
+		font-weight: 900;
+		font-style: italic;
+		font-size: 1.5rem;
+		line-height: 1;
+		border-bottom: 1px solid var(--cream);
+		padding-bottom: 0.4rem;
+		margin-bottom: 0.5rem;
+	}
+	.q2-cookbook__sub {
+		display: block;
+		font-size: 0.72rem;
+		line-height: 1.2;
+		margin-bottom: auto;
+	}
+	.q2-cookbook__volume {
+		display: block;
+		margin-top: 1rem;
+		text-align: right;
+		font-size: 0.7rem;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		opacity: 0.8;
+	}
+	.q2-cookbook__stripes {
+		position: absolute;
+		left: 3px;
+		top: 8px;
+		bottom: 8px;
+		width: 6px;
+		background: repeating-linear-gradient(0deg, #d4a73a 0 8px, #1b1b1b 8px 10px);
+		border-radius: 2px;
+	}
+	.q2-pages {
+		position: absolute;
+		top: 2rem;
+		right: 0;
+		z-index: 3;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		pointer-events: none;
+	}
+	.q2-pages__p {
+		background: var(--paper);
+		border: 1px solid var(--charcoal);
+		padding: 0.25rem 0.6rem;
+		font-family: var(--font-script);
+		color: var(--red-deep);
+		font-size: 0.95rem;
+		box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+		animation: q2PageFlutter 4s infinite ease-in-out;
+	}
+	.q2-pages__p.p1 { transform: rotate(3deg); align-self: flex-end; }
+	.q2-pages__p.p2 { transform: rotate(-5deg); align-self: flex-start; animation-delay: -0.5s; }
+	.q2-pages__p.p3 { transform: rotate(4deg); align-self: flex-end; animation-delay: -1s; }
+	.q2-pages__p.p4 { transform: rotate(-3deg); align-self: flex-start; animation-delay: -1.5s; }
+	.q2-pages__p.p5 { transform: rotate(6deg); align-self: flex-end; animation-delay: -2s; }
+	.q2-pages__p.p6 { transform: rotate(-6deg); align-self: flex-start; color: var(--red-primary); font-weight: 700; animation-delay: -2.5s; }
+	@keyframes q2PageFlutter {
+		0%, 100% { transform: translateX(0) rotate(var(--r, 0deg)); }
+		50% { transform: translateX(-4px) rotate(calc(var(--r, 0deg) - 2deg)); }
+	}
+
+	@media (max-width: 960px) {
+		.q2-cookbook {
+			display: none;
+		}
+		.q2-pages {
+			display: none;
+		}
+	}
+</style>
