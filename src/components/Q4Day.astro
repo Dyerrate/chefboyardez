@@ -259,6 +259,19 @@ const days = Array.from({ length: 14 }, (_, i) => {
 		grid-template-columns: repeat(7, 1fr);
 		gap: 0.55rem;
 	}
+
+	/* Days start hidden, fade in with stagger once the calendar section reveals */
+	.q4-calendar:not(.is-in) .q4-day {
+		opacity: 0;
+	}
+	.q4-calendar.is-in .q4-day {
+		animation: q4DayIn 0.5s var(--ease-butter) var(--delay, 0ms) both;
+	}
+	/* Opacity-only — keeps hover/chosen/torn transforms untouched */
+	@keyframes q4DayIn {
+		from { opacity: 0; }
+		to   { opacity: 1; }
+	}
 	.q4-day {
 		position: relative;
 		appearance: none;
@@ -453,6 +466,22 @@ const days = Array.from({ length: 14 }, (_, i) => {
 			right: 0;
 			margin: 0 auto 1.5rem;
 			transform: rotate(3deg);
+		}
+	}
+
+	@media (max-width: 640px) {
+		/* 4-column grid gives ~77px cells on a 375px screen — comfortable for thumbs */
+		.q4-calendar {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 0.45rem;
+		}
+		/* Remove forced square; let cells breathe with padding */
+		.q4-day {
+			aspect-ratio: unset;
+			padding: 0.7rem 0.25rem 0.65rem;
+		}
+		.q4-day__num {
+			font-size: 1.3rem;
 		}
 	}
 </style>

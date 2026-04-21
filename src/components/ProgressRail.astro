@@ -112,6 +112,7 @@ const steps = [
 		display: grid;
 		place-items: center;
 		z-index: 1;
+		transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 	}
 	.rail__dot-inner {
 		width: 6px;
@@ -151,6 +152,11 @@ const steps = [
 		background: var(--red-primary);
 		border-color: var(--charcoal);
 		box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.2);
+		animation: railDotPulse 2.4s ease-in-out infinite;
+	}
+	@keyframes railDotPulse {
+		0%, 100% { box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.2); }
+		50%       { box-shadow: 0 0 0 6px rgba(183, 28, 28, 0.07); }
 	}
 	.rail__step.is-current .rail__dot-inner {
 		background: var(--cream);
@@ -174,13 +180,13 @@ const steps = [
 	@media (max-width: 900px) {
 		.rail {
 			top: auto;
-			bottom: 1rem;
+			bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
 			right: 1rem;
 			left: 1rem;
 			transform: none;
 		}
 		.rail__inner {
-			padding: 0.6rem 0.8rem;
+			padding: 0.65rem 0.9rem;
 			border-radius: 18px;
 		}
 		.rail__heading {
@@ -203,8 +209,24 @@ const steps = [
 		.rail__label {
 			display: none;
 		}
+		/* Larger tap target: 18px dot inside a 40px touch zone */
 		.rail__link {
-			padding: 0.3rem;
+			padding: 0.35rem;
+			min-width: 40px;
+			min-height: 40px;
+			justify-content: center;
+		}
+		.rail__dot {
+			width: 18px;
+			height: 18px;
+		}
+		.rail__dot-inner {
+			width: 8px;
+			height: 8px;
+		}
+		.rail__steps::before {
+			left: 20px;
+			right: 20px;
 		}
 	}
 

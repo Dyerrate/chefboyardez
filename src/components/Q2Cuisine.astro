@@ -347,6 +347,7 @@ const cuisines = [
 			box-shadow 0.22s,
 			opacity 0.3s;
 		min-width: 140px;
+		-webkit-tap-highlight-color: transparent;
 	}
 	.q2-card:hover {
 		transform: translate(-2px, -2px);
@@ -494,6 +495,27 @@ const cuisines = [
 		}
 		.q2-pages {
 			display: none;
+		}
+	}
+
+	@media (max-width: 640px) {
+		/* Two even columns of cuisine cards on narrow screens */
+		.q2-pool {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.55rem;
+		}
+		.q2-card {
+			min-width: 0;
+			width: 100%;
+		}
+		/* Compact podium slots so they all fit without horizontal scroll */
+		.q2-slot {
+			padding: 0.7rem 0.6rem 0.8rem;
+			min-height: 90px;
+		}
+		.q2-slot :global(.q2-slot__label) {
+			font-size: 0.95rem;
 		}
 	}
 </style>

@@ -118,6 +118,19 @@
 		z-index: 2;
 	}
 
+	/* Touch devices: eliminate 300ms tap delay on all interactive elements */
+	button, a, [role="radio"], [role="option"] {
+		touch-action: manipulation;
+	}
+
+	/* Snappier active feedback on touch */
+	@media (hover: none) {
+		.stamp:active, .chip:active, .q1-toggle__btn:active {
+			transform: scale(0.96);
+			opacity: 0.85;
+		}
+	}
+
 	.scene__inner {
 		max-width: 1240px;
 		width: 100%;
@@ -143,7 +156,8 @@
 			gap: 2rem;
 		}
 		.scene {
-			padding: 4.5rem 1.25rem;
+			/* Extra bottom padding so fixed bottom rail doesn't overlap content */
+			padding: 4.5rem 1.25rem 6rem;
 		}
 	}
 
@@ -206,10 +220,10 @@
 	/* ------ Reveal ------ */
 	.reveal {
 		opacity: 0;
-		transform: translateY(28px);
+		transform: translateY(22px);
 		transition:
-			opacity 1.1s var(--ease-butter),
-			transform 1.1s var(--ease-butter);
+			opacity 0.95s var(--ease-butter),
+			transform 0.95s var(--ease-butter);
 	}
 	.reveal.is-in {
 		opacity: 1;
@@ -361,9 +375,14 @@
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		transform: translate(-50%, -50%);
 		color: var(--red-primary);
 		font-size: 1.2rem;
+		animation: dividerSpin 12s linear infinite;
+		transform-origin: center;
+	}
+	@keyframes dividerSpin {
+		0%   { transform: translate(-50%, -50%) rotate(0deg); }
+		100% { transform: translate(-50%, -50%) rotate(360deg); }
 	}
 	.scene-divider::after {
 		content: "";
