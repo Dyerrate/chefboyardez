@@ -379,22 +379,24 @@ const days = Array.from({ length: 14 }, (_, i) => {
 		animation: readyPulse 2s infinite;
 	}
 
-	/* Receipt */
+	/* Receipt — side-by-side with chef so neither covers the other */
 	.q4-stage {
 		position: relative;
+		display: grid;
+		grid-template-columns: 200px 1fr;
+		gap: 1.5rem;
+		align-items: center;
+		width: 100%;
 	}
 	.q4-receipt {
-		position: absolute;
-		top: 1rem;
-		right: 0;
-		width: 210px;
+		position: relative;
+		width: 200px;
 		background: var(--cream);
 		border: 1.5px solid var(--charcoal);
 		padding: 0;
-		transform: rotate(6deg);
+		transform: rotate(-5deg);
 		box-shadow: var(--shadow-soft);
 		font-family: "Courier New", monospace;
-		z-index: 3;
 		animation: q4ReceiptSway 7s infinite ease-in-out;
 	}
 	.q4-receipt::before,
@@ -416,8 +418,8 @@ const days = Array.from({ length: 14 }, (_, i) => {
 		transform: rotate(180deg);
 	}
 	@keyframes q4ReceiptSway {
-		0%, 100% { transform: rotate(6deg) translateY(0); }
-		50% { transform: rotate(4deg) translateY(-3px); }
+		0%, 100% { transform: rotate(-5deg) translateY(0); }
+		50%       { transform: rotate(-3deg) translateY(-4px); }
 	}
 
 	.q4-receipt__head {
@@ -460,12 +462,21 @@ const days = Array.from({ length: 14 }, (_, i) => {
 	}
 
 	@media (max-width: 960px) {
+		/* Stack receipt above chef when the scene goes single-column */
+		.q4-stage {
+			grid-template-columns: 1fr;
+			justify-items: center;
+		}
 		.q4-receipt {
-			position: relative;
-			top: 0;
-			right: 0;
-			margin: 0 auto 1.5rem;
+			order: -1;
+			width: 210px;
+			margin-bottom: 0.5rem;
 			transform: rotate(3deg);
+			animation: q4ReceiptSwayMobile 7s infinite ease-in-out;
+		}
+		@keyframes q4ReceiptSwayMobile {
+			0%, 100% { transform: rotate(3deg) translateY(0); }
+			50%       { transform: rotate(2deg) translateY(-4px); }
 		}
 	}
 
